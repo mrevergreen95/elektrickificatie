@@ -186,9 +186,9 @@ const breadcrumbTrail = [
 </Layout>
 
 <style is:global>
-  .spl-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
+  .spl-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; }
   .spl-mobile-form { display: none; }
-  .spl-sidebar { display: block; }
+  .spl-sidebar { position: relative; align-self: stretch; }
   @media (max-width: 900px) {
     .spl-grid { grid-template-columns: 1fr; }
     .spl-mobile-form { display: block; }
