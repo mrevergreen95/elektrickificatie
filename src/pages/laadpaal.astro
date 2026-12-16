@@ -1,64 +1,133 @@
 ---
 import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
 import Icon from '@/components/Icon.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import { videoAdvies, company } from '@/lib/data';
 
 const video = videoAdvies.find((v) => v.slug === 'laadpaal')?.video;
 
 const title = 'Laadpaal thuis plaatsen? Zie de video | ElektRickificatie';
-const description = 'Wat kost een laadpaal aan huis en wat komt erbij kijken? Bekijk de video en vraag een offerte aan van uw laadpalenspecialist in Maas en Waal.';
+const description = 'Wat kost een laadpaal thuis en welk vermogen past bij uw auto? Bekijk de video en vraag een complete offerte aan van uw elektricien in de regio.';
 
 const stappen = [
-  { t: 'Situatiescan oprit & meterkast', d: 'Wij beoordelen de ligging van uw oprit of carport en de capaciteit van uw meterkast, inclusief de optie van dynamische load balancing.' },
-  { t: 'Advies over paal & laadvermogen', d: 'U ontvangt advies over 1-fase of 3-fases laden, kabeltraject, laadpaaltype en eventuele integratie met uw zonnepanelen of thuisbatterij.' },
-  { t: 'Montage & keerbaar in gebruik', d: 'Onze monteurs leggen de kabel, plaatsen de laadpaal vakkundig en stellen de load balancing in zodat laden bij u thuis veilig en efficiënt gebeurt.' },
+  { t: 'Aanvraag in 1 minuut', d: 'Vul het formulier in of bel ons. We nemen snel contact op en stellen een paar korte vragen over uw auto, oprit en aansluiting.' },
+  { t: 'Advies & heldere offerte', d: 'We bekijken uw situatie (indien nodig bij u thuis) en u krijgt een duidelijke offerte met het juiste vermogen. Geen verrassingen achteraf.' },
+  { t: 'Vakkundig geïnstalleerd', d: 'Onze elektriciens leggen de kabel, plaatsen de laadpaal, richten alles in en leggen precies uit hoe laden en slim laden werken.' },
 ];
 
-const punten = [
-  'Laadpalen met slimme load balancing, zodat uw hoofdaansluiting niet overbelast raakt',
-  'Nette kabeltrajecten via gevel, slaan of centrale meterscloot',
-  'Optioneel integreren met uw zonnepanelen: laden op uw eigen zonnestroom',
-  'In bedrijfstelling inclusief uitleg, laadpas en app-configuratie',
+const signalen = [
+  'Laden via het stopcontact duurt eindeloos en is niet gemaakt voor die belasting',
+  'Openbare laadpalen zijn duur of constant bezet',
+  'Uw nieuwe elektrische auto komt eraan en de oprit is nog niet klaar',
+  'U heeft zonnepanelen en wilt op uw eigen stroom laden',
+  'U weet niet of uw meterkast een laadpaal wel aankan',
+  'U wilt één partij die van meterkast tot oprit alles regelt',
+];
+
+const krijgt = [
+  { t: 'Advies over het juiste vermogen', d: 'Afgestemd op uw auto, rijgedrag en aansluiting (1-fase of 3-fase) — van 3,7 tot 22 kW.' },
+  { t: 'Eigen groep in de meterkast', d: 'Veilig aangesloten volgens NEN 1010, met labelvoorziening en de juiste beveiliging.' },
+  { t: 'Slim laden', d: 'Laadbeheer, laden op tijden die u kiest en koppeling met uw zonnepanelen, zodat u vooral op eigen zonnestroom rijdt.' },
+  { t: 'Aansluiting te licht?', d: 'Voor 22 kW controleren we uw aansluiting en regelen we zo nodig een verzwaring bij de netbeheerder.' },
+];
+
+const laadTijden = [
+  { kW: '3,7 kW', tijd: '10 – 14 uur' },
+  { kW: '7,4 kW', tijd: '5 – 7 uur' },
+  { kW: '11 kW', tijd: '3 – 5 uur' },
+  { kW: '22 kW', tijd: '1,5 – 2 uur' },
 ];
 
 const faqs = [
-  { q: 'Wat kost een laadpaal aan huis?', a: 'Een complete laadpaal inclusief montage zit doorgaans tussen de €800 en €2.000. De uiteindelijke prijs hangt vooral af van het kabeltraject, de gewenste laadsnelheid en de functionaliteit (bijv. geïntegreerde meter of slimme laadregeling).' },
-  { q: 'Kan mijn meterkast een laadpaal aan?', a: 'Bij een 1-fase aansluiting is laden beperkt; voor 11 kW laden is 3-fase nodig. Is de meterkast verouderd of vol, dan verzorgen wij ook de benodigde uitbreiding of verzwaring in samenwerking met de netbeheerder.' },
-  { q: 'Kan ik laden op mijn eigen zonnepanelen?', a: 'Ja, met een laadpaal met load balancing en integratie met uw omvormer of thuisbatterij laadt u vooral op momenten dat uw panelen overschot leveren. Wij configureren dit tijdens de installatie.' },
-  { q: 'Doen jullie ook laadpalen voor bedrijven of VvE’s?', a: 'Ja, wij verzorgen laadinfrastructuur voor bedrijventerreinen, VvE’s en parkeerterreinen, inclusief laadbeheer, terugplaatsingsbeleid en onderhoud.' },
+  { question: 'Heb ik 1-fase of 3-fase nodig?', answer: 'Met 1-fase laadt u tot 3,7 of 7,4 kW; voor veel mensen ruim voldoende om \'s nachts vol te laden. Met 3-fase is 11 of 22 kW mogelijk, handig voor grote accu\'s of meerdere ritten per dag. We kijken naar uw aansluiting en rijgedrag en adviseren wat logisch is — zwaarder is niet altijd beter.' },
+  { question: 'Kan mijn meterkast een laadpaal aan?', answer: 'De laadpaal krijgt een eigen groep met aardlekbeveiliging volgens NEN 1010. Is uw meterkast vol of verouderd, dan breiden we hem uit of vervangen we hem. Dat nemen we meteen mee in de offerte, zodat u niet achteraf voor verrassingen komt te staan.' },
+  { question: 'Kan ik laden met mijn eigen zonnestroom?', answer: 'Ja. Met slim laadbeheer laadt de paal op de momenten dat uw panelen stroom over hebben, zodat u zo veel mogelijk op uw eigen zonnestroom rijdt. In de winter vullen we automatisch aan met netstroom, eventueel op de goedkoopste uren van uw contract.' },
+  { question: 'Hoe lang duurt het voordat de laadpaal geïnstalleerd is?', answer: 'Na uw akkoord plannen we de installatie meestal binnen twee tot drie weken in. De installatie zelf duurt een dagdeel tot een dag, afhankelijk van het kabeltraject van meterkast tot oprit. Zo nodig dienen we eerst een verzwaring aan bij de netbeheerder; dat kan enkele weken extra duren, daarover informeren we u direct.' },
+  { question: 'Wat kost een laadpaal thuis?', answer: 'Een complete laadpaal inclusief montage zit doorgaans tussen de €800 en €2.000, afhankelijk van het vermogen, de functies en de kabellengte van meterkast tot oprit. U ontvangt vooraf altijd een vrijblijvende offerte op maat.' },
+  { question: 'In welke regio installeren jullie?', answer: `Wij zitten in ${company.city} en werken in onder andere Deest, Druten, Nijmegen, Arnhem, Wijchen, Beuningen, Bemmel, Elst, Tiel en Oss. Bent u niet zeker of uw woonplaats binnen ons werkgebied valt? Bel ons of stuur een bericht, dan kijken wij het direct voor u na.` },
+];
+
+const trustItems = [
+  { icon: 'shield', label: 'Erkende elektriciens' },
+  { icon: 'bolt', label: 'Volgens NEN 1010' },
+  { icon: 'mapPin', label: `Regio ${company.city}, Nijmegen & Druten` },
+  { icon: 'clipboard', label: 'Gratis & vrijblijvende offerte' },
 ];
 ---
 
 <ErlLandingLayout
   title={title}
   description={description}
-  keywords="laadpaal plaatsen kosten, laadpaal thuis, laadstation installeren, laadpaal video, elektricien laadpaal Maasbommel, laadpaal Maas en Waal"
+  keywords="laadpaal thuis installeren, laadpaal kosten, laadpaal plaatsen, slim laden zonnestroom, laadpaal video, elektricien laadpaal Maasbommel"
   video={video}
-  eyebrow="Video-advies · 2 minuten"
-  heroTitle={`Laadpaal aan huis?<br /><em>Zie wat erbij komt kijken.</em>`}
-  heroSub="Kabeltraject, load balancing, 1-fase of 3-fases laden en integratie met zonnepanelen: in twee minuten weet u precies wat een laadpaal bij uw woning betekent."
-  ctaLabel="Vraag een laadpaal-offerte aan"
+  eyebrow="Laadpaal thuis laten installeren"
+  heroTitle={`Elke ochtend een volle accu,<br /><em>gewoon op uw eigen oprit.</em>`}
+  heroSub="Wij installeren uw laadpaal compleet, van meterkast tot oprit. Van 3,7 tot 22 kW, met slim laden en koppeling met uw zonnepanelen."
+  checks={[
+    'Compleet geïnstalleerd, inclusief eigen groep',
+    'Slim laden op uw eigen zonnestroom',
+    'We checken of uw aansluiting het aankan',
+  ]}
+  ctaLabel="Vraag gratis offerte aan"
+  note="Actief in Deest, Druten, Nijmegen, Arnhem, Wijchen, Beuningen en omgeving."
+  faqs={faqs}
 >
-  <section class="erl-section erl-section--alt">
+  <section class="erl-trust">
     <div class="erl-container">
-      <h2 class="erl-heading">Wat u in de video ziet</h2>
-      <p class="erl-lead">Wij laten zien hoe een laadinstallatie wordt aangelegd, waarom load balancing essentieel is en hoe u met uw eigen zonnestroom nog voordeliger laadt.</p>
+      <ul>
+        {trustItems.map((t) => (
+          <li>
+            <span class="erl-trust-ico"><Icon name={t.icon} /></span>
+            {t.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="erl-section erl-pain">
+    <div class="erl-container">
+      <h2 class="erl-heading">Herken je dit?</h2>
+      <p class="erl-lead">Laden zonder eigen laadpaal is gedoe: traag, duur of gewoon niet beschikbaar. Herkent u een van deze situaties? Dan is een eigen laadpaal het einde van dat gedoe.</p>
       <div class="erl-grid">
-        {punten.map((p) => (
-          <div class="erl-card">
-            <span class="erl-card-icon"><Icon name="check" class="w-5 h-5" /></span>
-            <h3>Veilig & toekomstvast</h3>
-            <p>{p}</p>
-          </div>
+        {signalen.map((s) => (
+          <div class="erl-card"><p>{s}</p></div>
         ))}
       </div>
     </div>
   </section>
 
+  <section class="erl-section erl-price">
+    <div class="erl-container">
+      <h2 class="erl-heading" style="text-align:center;">Welk vermogen past bij u?</h2>
+      <p class="erl-lead" style="text-align:center;margin-left:auto;margin-right:auto;">Indicatie van de laadtijd voor een volle accu. De werkelijke tijd hangt af van uw auto en accu. We adviseren wat bij uw aansluiting en rijgedrag past.</p>
+      <div class="erl-price">
+        {laadTijden.map((r) => (
+          <div class="erl-card"><small>{r.kW}</small><strong>{r.tijd}</strong><small>laadtijd, indicatie voor een volle accu</small></div>
+        ))}
+      </div>
+      <p class="erl-fine" style="text-align:center;">Dit zijn indicaties. U krijgt altijd eerst een vrijblijvende offerte op maat.</p>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container erl-split">
+      <div>
+        <h2 class="erl-heading">Wat u krijgt: compleet geïnstalleerd, van meterkast tot oprit</h2>
+        <p class="erl-lead">Geen losse partijen of half werk: wij zijn elektriciens, dus de paal, de kabel en de meterkast nemen we meteen goed mee.</p>
+      </div>
+      <ul class="erl-list">
+        {krijgt.map((k) => (
+          <li><div><b>{k.t}</b>{k.d}</div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="erl-section">
     <div class="erl-container">
-      <h2 class="erl-heading">Van situatiescan tot eerste keer laden</h2>
-      <p class="erl-lead">Wij regelen de complete installatie, zodat u na oplevering direct zorgeloos kunt laden.</p>
+      <h2 class="erl-heading">Zo werkt het: in 3 stappen geregeld</h2>
+      <p class="erl-lead">Van eerste aanvraag tot de eerste keer laden op uw eigen oprit — u weet altijd waar u aan toe bent.</p>
       <div class="erl-steps">
         {stappen.map((s) => (
           <div class="erl-step">
@@ -67,33 +136,57 @@ const faqs = [
           </div>
         ))}
       </div>
-      <div class="erl-price-band">
-        <p class="erl-price-label">Richtprijs incl. materiaal & montage</p>
-        <p class="erl-price-value">€ 800 – € 2.000</p>
-        <p>De exacte prijs hangt af van het kabeltraject, de laadsnelheid en de gewenste functies. Vraag een vrijblijvende offerte aan voor uw specifieke situatie.</p>
+    </div>
+  </section>
+
+  <section class="erl-section erl-price">
+    <div class="erl-container">
+      <h2 class="erl-heading" style="text-align:center;">Wat kost een laadpaal thuis?</h2>
+      <div class="erl-price">
+        <div class="erl-card"><small>Laadpaal compleet geïnstalleerd</small><strong>€800 – €2.000</strong><small>afhankelijk van vermogen en kabellengte</small></div>
+      </div>
+      <p class="erl-fine" style="text-align:center;">Indicatie. U krijgt altijd eerst een vrijblijvende offerte op maat.</p>
+    </div>
+  </section>
+
+  <section class="erl-section">
+    <div class="erl-container">
+      <h2 class="erl-heading" style="text-align:center;">Dit zeggen klanten over ons</h2>
+      <p class="erl-lead" style="text-align:center;margin-left:auto;margin-right:auto;">Bekijk hieronder de echte Google-reviews van ElektRickificatie.</p>
+      <div class="erl-trustindex">
+        <script is:inline async defer src="https://cdn.trustindex.io/loader.js?e2686f6876d79328e90693df956"></script>
       </div>
     </div>
   </section>
 
   <section class="erl-section erl-section--alt">
-    <div class="erl-container">
-      <h2 class="erl-heading">Veelgestelde vragen over de laadpaal</h2>
-      <div class="erl-faq">
-        {faqs.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+    <div class="erl-container erl-split-prose">
+      <div>
+        <h2 class="erl-heading">Alles over een laadpaal thuis laten installeren</h2>
+        <p class="erl-lead">Onze specialisten leggen uit welk laadvermogen past bij uw auto en aansluiting, wat er in de meterkast nodig is en hoe u met slim laden vooral op uw eigen zonnestroom rijdt.</p>
+        <div class="erl-prose">
+          <div class="erl-prose-block">
+            <h3><span class="erl-prose-num">1</span>Welk laadvermogen past bij u?</h3>
+            <p>De laadsnelheid wordt bepaald door drie dingen: de paal, de auto en uw aansluiting. Met een 1-fase aansluiting laadt u tot 3,7 of 7,4 kW — voor een nachtje laden aan de wand thuis meestal ruim voldoende om de ochtend met een volle accu te beginnen. Wie grote afstanden rijdt, een PHEV heeft met korte laadvensters of twee auto's wil laden, komt eerder uit bij 11 kW of 22 kW op 3-fase.</p>
+            <p>Zwaarder is niet automatisch beter: een 22 kW-paal op een 1-fase aansluiting levert niets extra's op, en veel auto's laden technisch niet harder dan 11 kW. Wij kijken naar uw accugrootte, uw dagelijkse kilometers en de capaciteit van uw aansluiting, en adviseren het vermogen dat in uw situatie werkelijk rendeert — inclusief een eerlijk woord over wat u er niet nodig heeft.</p>
+          </div>
+          <div class="erl-prose-block">
+            <h3><span class="erl-prose-num">2</span>Wat er in de meterkast gebeurt</h3>
+            <p>Een laadpaal is de zwaarste permanente belasting die een woning kent: hij trekt urenlang een hoge stroom, in tegenstelling tot de kort maar krachtige piek van een kookplaat. Daarom krijgt de paal altijd een eigen groep met aardlekbeveiliging volgens NEN 1010, aangelegd met een kabeltraject van de juiste doorsnede van de meterkast naar de oprit of carport. Is uw kast vol of verouderd, dan breiden we uit of vervangen we hem in hetzelfde traject.</p>
+            <p>Voor 22 kW laden en bij oudere aansluitingen controleren we eerst of uw aansluiting de belasting aankan. Is dat niet het geval, dan dienen wij namens u de aanvraag voor verzwaring bij de netbeheerder in en plannen we de installatie direct na de meterwissel in. Bij woningen met zonnepanelen stellen we load balancing in, zodat de paal en het verbruik in huis elkaar nooit in de weg zitten en de hoofdschakelaar nooit overbelast raakt.</p>
+          </div>
+          <div class="erl-prose-block">
+            <h3><span class="erl-prose-num">3</span>Slim laden en rijden op uw eigen zon</h3>
+            <p>Met laadbeheer laadt uw auto op de momenten die u het goedkoopst zijn: op de zonpiek van uw eigen panelen, of 's nachts op de laagste uurtarieven van een dynamisch contract. De paal meet daarvoor continu wat uw huis verbruikt en schuift de laadstroom bij, zonder dat u er iets voor hoeft te doen. Een overdrive-modus laadt juist met volle kracht wanneer u haast heeft.</p>
+            <p>Na de installatie richten we de app in, testen we het hele traject van paal tot meterkast met een installatiemeter en lopen we samen met u de instellingen na. U ontvangt een werkrapport en uitleg van de laadfuncties. Wilt u weten welke laadpaal bij uw auto en woning past? Vermeld uw automerk en aansluiting in uw aanvraag — dan geeft Rick u direct een eerlijk advies over vermogen, prijs en wat er in de meterkast nodig is.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="erl-section erl-final">
-    <div class="erl-container">
-      <h2 class="erl-heading">Laat uw laadpaal vakkundig plaatsen</h2>
-      <p class="erl-lead">Vraag vandaag een vrijblijvende offerte aan. {company.name} — uw elektricien in {company.city} en heel Maas en Waal.</p>
-      <a href="/#lead-form" class="erl-hero-cta">Offerte aanvragen</a>
+      <aside class="erl-prose-aside" id="offerte">
+        <div class="erl-prose-sticky">
+          <LeadForm preselectedService="laadpaal-thuis-installeren" formId="lead-form-erl" />
+        </div>
+      </aside>
     </div>
   </section>
 </ErlLandingLayout>
