@@ -1,0 +1,56 @@
+---
+import { company } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ChatWidget from '@/components/ChatWidget.astro';
+import WhatsAppModal from '@/components/WhatsAppModal.astro';
+import '@/styles/globals.css';
+import '@/styles/erl-landing.css';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  ogImage?: string;
+  video?: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroSub: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  note?: string;
+}
+
+const {
+  title, description, keywords, ogImage, video,
+  eyebrow, heroTitle, heroSub, ctaLabel = 'Vraag uw offerte aan', ctaHref = '/#lead-form', note = 'Gratis & vrijblijvend — reactie binnen één werkdag.',
+} = Astro.props;
+---
+
+<Layout title={title} description={description} keywords={keywords} ogImage={ogImage} preloadImage="/hero-bg.webp">
+  <Header />
+
+  <section class="erl-hero">
+    {video && (
+      <video class="erl-hero-media" autoplay muted loop playsinline poster="/hero-bg.webp" aria-hidden="true" tabindex="-1">
+        <source src={video} type="video/mp4" />
+      </video>
+    )}
+    {!video && <img class="erl-hero-media" src="/hero-bg.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
+    <div class="erl-hero-overlay"></div>
+    <div class="erl-hero-inner">
+      <span class="erl-hero-eyebrow">{eyebrow}</span>
+      <h1 class="erl-hero-title" set:html={heroTitle} />
+      <p class="erl-hero-sub">{heroSub}</p>
+      <a href={ctaHref} class="erl-hero-cta">{ctaLabel}</a>
+      <p class="erl-hero-note">{note}</p>
+    </div>
+  </section>
+
+  <slot />
+
+  <Footer />
+  <ChatWidget />
+  <WhatsAppModal />
+</Layout>

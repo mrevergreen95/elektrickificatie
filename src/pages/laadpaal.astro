@@ -1,0 +1,99 @@
+---
+import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { videoAdvies, company } from '@/lib/data';
+
+const video = videoAdvies.find((v) => v.slug === 'laadpaal')?.video;
+
+const title = 'Laadpaal thuis plaatsen? Zie de video | ElektRickificatie';
+const description = 'Wat kost een laadpaal aan huis en wat komt erbij kijken? Bekijk de video en vraag een offerte aan van uw laadpalenspecialist in Maas en Waal.';
+
+const stappen = [
+  { t: 'Situatiescan oprit & meterkast', d: 'Wij beoordelen de ligging van uw oprit of carport en de capaciteit van uw meterkast, inclusief de optie van dynamische load balancing.' },
+  { t: 'Advies over paal & laadvermogen', d: 'U ontvangt advies over 1-fase of 3-fases laden, kabeltraject, laadpaaltype en eventuele integratie met uw zonnepanelen of thuisbatterij.' },
+  { t: 'Montage & keerbaar in gebruik', d: 'Onze monteurs leggen de kabel, plaatsen de laadpaal vakkundig en stellen de load balancing in zodat laden bij u thuis veilig en efficiënt gebeurt.' },
+];
+
+const punten = [
+  'Laadpalen met slimme load balancing, zodat uw hoofdaansluiting niet overbelast raakt',
+  'Nette kabeltrajecten via gevel, slaan of centrale meterscloot',
+  'Optioneel integreren met uw zonnepanelen: laden op uw eigen zonnestroom',
+  'In bedrijfstelling inclusief uitleg, laadpas en app-configuratie',
+];
+
+const faqs = [
+  { q: 'Wat kost een laadpaal aan huis?', a: 'Een complete laadpaal inclusief montage zit doorgaans tussen de €800 en €2.000. De uiteindelijke prijs hangt vooral af van het kabeltraject, de gewenste laadsnelheid en de functionaliteit (bijv. geïntegreerde meter of slimme laadregeling).' },
+  { q: 'Kan mijn meterkast een laadpaal aan?', a: 'Bij een 1-fase aansluiting is laden beperkt; voor 11 kW laden is 3-fase nodig. Is de meterkast verouderd of vol, dan verzorgen wij ook de benodigde uitbreiding of verzwaring in samenwerking met de netbeheerder.' },
+  { q: 'Kan ik laden op mijn eigen zonnepanelen?', a: 'Ja, met een laadpaal met load balancing en integratie met uw omvormer of thuisbatterij laadt u vooral op momenten dat uw panelen overschot leveren. Wij configureren dit tijdens de installatie.' },
+  { q: 'Doen jullie ook laadpalen voor bedrijven of VvE’s?', a: 'Ja, wij verzorgen laadinfrastructuur voor bedrijventerreinen, VvE’s en parkeerterreinen, inclusief laadbeheer, terugplaatsingsbeleid en onderhoud.' },
+];
+---
+
+<ErlLandingLayout
+  title={title}
+  description={description}
+  keywords="laadpaal plaatsen kosten, laadpaal thuis, laadstation installeren, laadpaal video, elektricien laadpaal Maasbommel, laadpaal Maas en Waal"
+  video={video}
+  eyebrow="Video-advies · 2 minuten"
+  heroTitle={`Laadpaal aan huis?<br /><em>Zie wat erbij komt kijken.</em>`}
+  heroSub="Kabeltraject, load balancing, 1-fase of 3-fases laden en integratie met zonnepanelen: in twee minuten weet u precies wat een laadpaal bij uw woning betekent."
+  ctaLabel="Vraag een laadpaal-offerte aan"
+>
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Wat u in de video ziet</h2>
+      <p class="erl-lead">Wij laten zien hoe een laadinstallatie wordt aangelegd, waarom load balancing essentieel is en hoe u met uw eigen zonnestroom nog voordeliger laadt.</p>
+      <div class="erl-grid">
+        {punten.map((p) => (
+          <div class="erl-card">
+            <span class="erl-card-icon"><Icon name="check" class="w-5 h-5" /></span>
+            <h3>Veilig & toekomstvast</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section">
+    <div class="erl-container">
+      <h2 class="erl-heading">Van situatiescan tot eerste keer laden</h2>
+      <p class="erl-lead">Wij regelen de complete installatie, zodat u na oplevering direct zorgeloos kunt laden.</p>
+      <div class="erl-steps">
+        {stappen.map((s) => (
+          <div class="erl-step">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="erl-price-band">
+        <p class="erl-price-label">Richtprijs incl. materiaal & montage</p>
+        <p class="erl-price-value">€ 800 – € 2.000</p>
+        <p>De exacte prijs hangt af van het kabeltraject, de laadsnelheid en de gewenste functies. Vraag een vrijblijvende offerte aan voor uw specifieke situatie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Veelgestelde vragen over de laadpaal</h2>
+      <div class="erl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-final">
+    <div class="erl-container">
+      <h2 class="erl-heading">Laat uw laadpaal vakkundig plaatsen</h2>
+      <p class="erl-lead">Vraag vandaag een vrijblijvende offerte aan. {company.name} — uw elektricien in {company.city} en heel Maas en Waal.</p>
+      <a href="/#lead-form" class="erl-hero-cta">Offerte aanvragen</a>
+    </div>
+  </section>
+</ErlLandingLayout>

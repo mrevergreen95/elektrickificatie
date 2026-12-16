@@ -1,0 +1,58 @@
+---
+import { company } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ChatWidget from '@/components/ChatWidget.astro';
+import WhatsAppModal from '@/components/WhatsAppModal.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+import '@/styles/erl-landing.css';
+
+const title = 'Bedankt voor uw aanvraag | Elektricien Maas en Waal';
+const description = 'Uw aanvraag is in goede handen. Wij nemen binnen één werkdag contact met u op. Spoed? Bel ons nu of app direct voor een nog snellere reactie. Dank u wel.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  url: `${company.domain}/bedankt`,
+  noindex: true,
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <section class="erl-section" style="min-height: 70vh; display: flex; align-items: center;">
+    <div class="erl-container" style="text-align: center; max-width: 720px;">
+      <span class="erl-hero-eyebrow" style="background: rgba(46, 67, 255, 0.08); border-color: rgba(46, 67, 255, 0.35); color: var(--brand, #2e43ff);">
+        Aanvraag ontvangen
+      </span>
+      <h1 class="erl-hero-title" style="color: var(--text-dark, #0b0d1a);">
+        Bedankt voor uw <em style="color: var(--brand, #2e43ff);">aanvraag.</em>
+      </h1>
+      <p class="erl-lead" style="margin: 0 auto 36px;">
+        Wij hebben uw bericht ontvangen en nemen doorgaans binnen één werkdag contact met u op om uw situatie te bespreken. Spoed? Bel of app ons dan direct — wij zijn 24/7 bereikbaar.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+        <a href={company.phoneLink} class="erl-hero-cta">
+          <Icon name="phone" class="w-5 h-5" />
+          {company.phone}
+        </a>
+        <a href={company.whatsapp} target="_blank" rel="noopener" data-wa-direct="true" class="btn-whatsapp" style="display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #fff; font-weight: 800; font-size: 16px; padding: 18px 36px; border-radius: 14px; text-decoration: none; box-shadow: 0 18px 40px -12px rgba(37, 211, 102, 0.55); transition: transform 0.2s ease;">
+          <Icon name="whatsapp" class="w-5 h-5" />
+          App ons direct
+        </a>
+      </div>
+      <p style="margin-top: 28px; font-size: 14px; color: var(--text-muted, #475569);">
+        <a href="/" style="color: var(--brand, #2e43ff); font-weight: 700; text-decoration: none;">Terug naar de homepage</a>
+      </p>
+    </div>
+  </section>
+
+  <Footer />
+  <ChatWidget />
+  <WhatsAppModal />
+</Layout>

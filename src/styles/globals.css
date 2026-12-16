@@ -2,26 +2,28 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-brand-primary: #1e6fd9;
-  --color-brand-primary-dark: #1558b0;
-  --color-brand-dark: #0b2239;
-  --color-brand-tint: #e7f1fc;
-  --color-text-dark: #0f172a;
-  --color-text-muted: #64748b;
-  --font-brand: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand-primary: #2e43ff;
+  --color-brand-primary-dark: #1524ac;
+  --color-brand-dark: #0b0d1a;
+  --color-brand-tint: #f2f0fe;
+  --color-brand-gold: #f2c14e;
+  --color-text-dark: #0b0d1a;
+  --color-text-muted: #475569;
+  --font-brand: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root,
 html[data-skin="1"] {
-  --brand: #1e6fd9;
-  --brand-dark: #1558b0;
-  --brand-deep: #0b2239;
-  --brand-tint: #e7f1fc;
-  --text-dark: #0f172a;
-  --text-muted: #64748b;
+  --brand: #2e43ff;
+  --brand-dark: #1524ac;
+  --brand-deep: #0b0d1a;
+  --brand-tint: #f2f0fe;
+  --gold: #f2c14e;
+  --text-dark: #0b0d1a;
+  --text-muted: #475569;
   --ui-radius-card: 1rem;
   --ui-radius-btn: 0.75rem;
-  --ui-section-alt: #f8fafc;
+  --ui-section-alt: #f6f7fb;
 }
 html[data-skin="2"] {
   --ui-radius-card: 0.625rem;
@@ -63,9 +65,9 @@ body {
 }
 .lf-input {
   width: 100%;
-  color: #111827;
+  color: #0b0d1a;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e3e6ef;
   border-radius: var(--ui-radius-btn, 0.75rem);
   padding: 1.25rem 0.875rem 0.5rem;
   font-size: 0.875rem;
@@ -73,16 +75,16 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .lf-input:focus {
-  outline: none;
+  outline: 0;
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 .lf-label {
   position: absolute;
   left: 0.875rem;
   top: 0.375rem;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--brand);
   pointer-events: none;
   transition: all 0.18s ease;
@@ -90,8 +92,8 @@ body {
 .lf-input:placeholder-shown:not(:focus) ~ .lf-label {
   top: 0.875rem;
   font-size: 0.875rem;
-  font-weight: 400;
-  color: #9ca3af;
+  font-weight: 500;
+  color: #94a3b8;
 }
 
 .lf-collapse {
@@ -126,7 +128,7 @@ img.blog-inline-img {
   width: 100%;
   height: auto;
   margin: 2rem 0;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px rgba(11, 13, 26, 0.08);
 }
 
 /* Werkgebied lokale SVG-kaart — 100% self-hosted, geen externe bronnen */
@@ -137,7 +139,7 @@ img.blog-inline-img {
   border: 1px solid #dbe5f0;
   border-radius: 1.5rem;
   background: #eef5fc;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 40px rgba(11, 13, 26, 0.12);
 }
 @media (min-width: 1024px) {
   .wg-local-map { min-height: 480px; }
@@ -225,14 +227,14 @@ img.blog-inline-img {
   border-radius: 9999px;
   color: #ffffff;
   background: var(--brand);
-  box-shadow: 0 4px 11px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 4px 11px rgba(11, 13, 26, 0.25);
   flex-shrink: 0;
 }
 .wg-local-pin--hq .wg-local-dot {
   width: 40px;
   height: 40px;
   background: var(--brand-dark);
-  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 5px 16px rgba(11, 13, 26, 0.3);
 }
 .wg-local-halo {
   position: absolute;
@@ -258,7 +260,7 @@ img.blog-inline-img {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 3px 10px rgba(11, 13, 26, 0.1);
   line-height: 1;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -282,7 +284,7 @@ img.blog-inline-img {
 .wg-local-pin:hover .wg-local-tag small,
 .wg-local-pin:focus-visible .wg-local-tag small,
 .wg-local-pin.is-active .wg-local-tag small {
-  color: #b9dcff;
+  color: #c9d4ff;
 }
 .wg-local-legend {
   position: absolute;
@@ -299,7 +301,7 @@ img.blog-inline-img {
   color: var(--text-dark);
   font-size: 11px;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 14px rgba(11, 13, 26, 0.1);
   pointer-events: none;
 }
 .wg-local-legend-dot {
@@ -312,7 +314,7 @@ img.blog-inline-img {
 [data-loc-slug].is-map-active {
   border-color: var(--brand);
   background: var(--brand-tint);
-  box-shadow: 0 8px 18px rgba(30, 111, 217, 0.12);
+  box-shadow: 0 8px 18px rgba(46, 67, 255, 0.12);
 }
 @media (max-width: 640px) {
   .wg-local-map { min-height: 440px; }

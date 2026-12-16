@@ -15,16 +15,20 @@ interface Props {
   preloadImage?: string;
   faqs?: { question: string; answer: string }[];
   breadcrumbs?: { name: string; href: string }[];
+  serviceSchema?: { name: string; description: string };
+  blogPostSchema?: { headline: string; description: string; image: string; datePublished: string };
 }
 
 const {
   title,
-  description = 'ABC Loodgieter in Heerlen: 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers in heel Parkstad. Vakwerk met garantie.',
+  description = 'ElektRickificatie in Maasbommel: 24/7 spoedservice voor groepenkasten, zonnepanelen, thuisbatterijen en laadpalen in Gelderland. Vakwerk volgens NEN 1010.',
   keywords = company.defaultKeywords,
   ogImage = '/og-image.webp',
   preloadImage,
   faqs,
   breadcrumbs,
+  serviceSchema,
+  blogPostSchema,
 } = Astro.props;
 
 const canonicalURL = company.domain + Astro.url.pathname;
@@ -42,12 +46,12 @@ const dayMap: Record<string, string> = {
 
 const schemaGraph: Record<string, unknown>[] = [
   {
-    '@type': 'LocalBusiness',
+    '@type': ['LocalBusiness', 'Electrician'],
     '@id': company.domain,
     name: company.name,
     image: fullOgImage,
     url: company.domain,
-    telephone: '+31612342596',
+    telephone: '0487 234 000',
     email: company.email,
     priceRange: '$$',
     address: {
@@ -59,7 +63,7 @@ const schemaGraph: Record<string, unknown>[] = [
       addressCountry: 'NL',
     },
     geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
-    areaServed: locations.map((l) => l.name),
+    areaServed: [company.city, ...locations.map((l) => l.name)],
     openingHoursSpecification: company.openingHours
       .filter((h) => h.hours !== 'Gesloten')
       .map((h) => ({
@@ -81,6 +85,30 @@ if (breadcrumbs && breadcrumbs.length > 0) {
       name: b.name,
       item: b.href.startsWith('http') ? b.href : company.domain + b.href,
     })),
+  });
+}
+
+if (serviceSchema) {
+  schemaGraph.push({
+    '@type': 'Service',
+    name: serviceSchema.name,
+    description: serviceSchema.description,
+    url: canonicalURL,
+    provider: { '@id': company.domain },
+    areaServed: [company.city, company.region],
+  });
+}
+
+if (blogPostSchema) {
+  schemaGraph.push({
+    '@type': 'BlogPosting',
+    headline: blogPostSchema.headline,
+    description: blogPostSchema.description,
+    image: blogPostSchema.image.startsWith('http') ? blogPostSchema.image : company.domain + blogPostSchema.image,
+    datePublished: blogPostSchema.datePublished,
+    author: { '@type': 'Organization', name: company.name },
+    publisher: { '@id': company.domain },
+    mainEntityOfPage: canonicalURL,
   });
 }
 
@@ -106,12 +134,11 @@ if (faqs && faqs.length > 0) {
     <meta name="keywords" content={keywords} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -165,7 +192,9 @@ if (faqs && faqs.length > 0) {
         bar.querySelector('[data-mobile-scroll-form]')?.addEventListener('click', () => {
           const visible = Array.from(document.querySelectorAll<HTMLElement>('[data-leadform]'))
             .find((f) => f.offsetParent !== null);
+          const anchor = document.getElementById('lead-form') || document.getElementById('offerte');
           if (visible) visible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          else if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
           else window.location.href = '/#lead-form';
         });
       })();

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
+import { legacyRedirects } from './src/lib/redirects.ts';
 
 const addLazyLoading = () => {
   return {
@@ -20,8 +21,9 @@ const addLazyLoading = () => {
 };
 
 export default defineConfig({
-  site: 'https://abcloodgieter.nl',
+  site: 'https://elektrickificatie.nl',
   output: 'static',
+  redirects: legacyRedirects,
   vite: {
     plugins: [tailwindcss()],
     resolve: {

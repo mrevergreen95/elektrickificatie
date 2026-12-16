@@ -1,0 +1,99 @@
+---
+import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { videoAdvies, company } from '@/lib/data';
+
+const video = videoAdvies.find((v) => v.slug === 'zonnepanelen')?.video;
+
+const title = 'Zonnepanelen plaatsen? Zie de video | ElektRickificatie';
+const description = 'Hoeveel opbrengst levert u op uw dak en wat bespaart u met de salderingsafschaffing? Bekijk de video en vraag een gratis opbrengstberekening aan.';
+
+const stappen = [
+  { t: 'Dakcheck & opbrengstberekening', d: 'Wij beoordelen dakorientatie, ballast en schaduw en berekenen met behulp van een actuele opbrengstvergelijking wat uw panelen jaarlijks opleveren.' },
+  { t: 'Passend voorstel met omvormer', d: 'U ontvangt een voorstel met het juiste aantal panelen, een passende omvormer en — waar zinvol — een thuisbatterij tegen de salderingsafschaffing.' },
+  { t: 'Montage, inregelen & aanmelden', d: 'Onze monteurs plaatsen het systeem netjes op uw dak, regelen de meting door de netbeheerder en melden de installatie aan bij uw energieleverancier.' },
+];
+
+const punten = [
+  'A-grade panelen met lange fabrieksgarantie en bevestiging geschikt voor dakpan en zink',
+  'Omvormer met module-topologie zodat schaduw van bomen of dakkapel minder impact heeft',
+  'Optioneel met thuisbatterij en dynamisch laden: van uw eigen zonnestroom verbruiken',
+  'Aanmelding bij de netbeheerder en registratie van de meting door ons geregeld',
+];
+
+const faqs = [
+  { q: 'Wat levert een zonnepaneel per jaar op?', a: 'Reken in Nederland gemiddeld op circa 380 kWh per paneel per jaar; met een zuid-georiënteerd dak levert dat iets meer op en met oost-west-opstelling iets minder, maar verspreid over de dag vaak effectiever. Bij het berekenen van uw voorstel rekenen wij het precies uit voor uw dak.' },
+  { q: 'Is een thuisbatterij bij mijn zonnepanelen zinvol?', a: 'Met de salderingsafschaffing wordt eigen verbruik steeds belangrijker. Een thuisbatterij slaat uw overdag opgewekte stroom op voor de avond. Of dit voor u rendabel is hangt af van uw verbruik en dakopbrengst — dat rekenen wij gratis voor u door met onze besparingscheck.' },
+  { q: 'Kan mijn laadpaal laden op mijn eigen zonnestroom?', a: 'Ja, met een geschikte laadpaal en slimme laadregeling laadt u uw auto op momenten dat uw panelen overcapaciteit leveren. Wij configureren dit tijdens de installatie.' },
+  { q: 'Doen jullie ook de aanmelding bij de netbeheerder?', a: 'Ja, wij verzorgen de complete aanmelding en het inregelen van de meter, zodat u direct na oplevering teruglevert en verbruikt zonder dat u er zelf iets voor hoeft te doen.' },
+];
+---
+
+<ErlLandingLayout
+  title={title}
+  description={description}
+  keywords="zonnepanelen plaatsen, zonnepanelen video, thuisbatterij zonnepanelen, salderingsafschaffing, zonnepanelen Maasbommel, elektricien zonnepanelen"
+  video={video}
+  eyebrow="Video-advies · 2 minuten"
+  heroTitle={`Zonnepanelen op uw dak?<br /><em>Zie eerst wat het oplevert.</em>`}
+  heroSub="Dakoriëntatie, omvormerkeuze, salderingsafschaffing en eigen verbruik: in twee minuten snapt u precies waar uw rendement van afhangt."
+  ctaLabel="Gratis opbrengstberekening aanvragen"
+>
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Wat u in de video ziet</h2>
+      <p class="erl-lead">Wij laten zien hoe zonnepanelen, omvormer en eventuele thuisbatterij samenwerken — en welke keuzes bepalen of u straks vooral uw eigen stroom verbruikt of weglevert aan het net.</p>
+      <div class="erl-grid">
+        {punten.map((p) => (
+          <div class="erl-card">
+            <span class="erl-card-icon"><Icon name="check" class="w-5 h-5" /></span>
+            <h3>Zonder verrassingen</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section">
+    <div class="erl-container">
+      <h2 class="erl-heading">Van dakcheck tot stroom op uw eigen meter</h2>
+      <p class="erl-lead">Wij kijken verder dan alleen panelen leggen: het hele systeem wordt op uw situatie afgestemd.</p>
+      <div class="erl-steps">
+        {stappen.map((s) => (
+          <div class="erl-step">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="erl-price-band">
+        <p class="erl-price-label">Belangrijk om te weten</p>
+        <p class="erl-price-value">Uw rendement berekenen wij gratis</p>
+        <p>Met onze besparingscheck berekent u direct hoeveel kWh uw dak oplevert, welk deel van uw verbruik u zelf opwekt en wat een thuisbatterij extra voordeel oplevert. Vrijblijvend en zonder kosten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Veelgestelde vragen over zonnepanelen</h2>
+      <div class="erl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-final">
+    <div class="erl-container">
+      <h2 class="erl-heading">Bereken wat uw dak kan op leveren</h2>
+      <p class="erl-lead">Vraag vandaag uw gratis opbrengstberekening aan. {company.name} — uw elektricien in {company.city} en heel Maas en Waal.</p>
+      <a href="/#lead-form" class="erl-hero-cta">Naar de besparingscheck</a>
+    </div>
+  </section>
+</ErlLandingLayout>

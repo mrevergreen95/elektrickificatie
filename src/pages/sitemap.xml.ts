@@ -6,7 +6,7 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection('blog');
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const staticPages = ['/', '/over-ons', '/contact', '/blog', '/review', '/privacy', '/algemene-voorwaarden'];
+  const staticPages = ['/', '/over-ons', '/contact', '/blog', '/review', '/privacy', '/algemene-voorwaarden', '/meterkast', '/zonnepanelen', '/thuisbatterij', '/laadpaal'];
   const servicePages = services.map((s) => `/diensten/${s.slug}`);
   const locationPages = locations.map((l) => `/locaties/${l.slug}`);
   const blogPages = posts.map((p) => `/blog/${p.slug}`);

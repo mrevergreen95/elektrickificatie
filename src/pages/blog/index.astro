@@ -6,9 +6,9 @@ import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const title = `Blog | ${company.name} — Tips van onze loodgieters`;
-const description = `Handige tips en adviezen van de vakmensen van ${company.name}: lekkages opsporen, cv-onderhoud, verstoppingen voorkomen en meer.`;
-const keywords = `loodgietersblog Heerlen, loodgieters tips, cv-onderhoud tips, lekkage opsporen advies, verstopping voorkomen`;
+const title = 'Elektra-blog | ElektRickificatie — Tips & advies';
+const description = 'Praktisch elektrisch advies van onze elektriciens: meterkast verzwaren, thuisbatterij en saldering, Scope 10 keuringen. Lees de tips van onze vakmensen.';
+const keywords = 'elektra blog, advies elektricien, meterkast verzwaren tips, thuisbatterij advies, scope 10 keuring uitleg, elektricien Maas en Waal';
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Blog', href: '/blog' },
@@ -25,7 +25,7 @@ const fmt = (d: Date) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 
           Blog
         </span>
         <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Tips van onze <span class="text-brand-primary">vakmensen</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies uit de praktijk — geschreven door de monteurs die elke dag in Parkstad aan het werk zijn.</p>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies uit de praktijk — geschreven door de elektriciens die elke dag in Maas en Waal aan het werk zijn.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">

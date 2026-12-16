@@ -1,5 +1,5 @@
 ---
-import { company, services, serviceCategories, locations } from '@/lib/data';
+import { company, services, serviceCategories, locations, videoAdvies } from '@/lib/data';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
@@ -8,13 +8,13 @@ const year = new Date().getFullYear();
 
 <footer class="bg-brand-dark text-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="padding: 52px 24px 0;">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
       <div class="lg:col-span-3">
         <span class="bg-white rounded-xl inline-block" style="padding: 8px 12px;">
-          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">ABC <span class="text-brand-primary">Loodgieter</span></span>
+          <img src="/logo.png" alt={company.name} width="66" height="46" class="h-11 w-auto object-contain" loading="lazy" decoding="async" />
         </span>
         <p class="text-sm text-gray-400 leading-relaxed mt-4">
-          Uw loodgieter in {company.city} en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-onderhoud en complete badkamerinstallaties. Vakwerk met garantie.
+          Uw elektricien in {company.city} en heel Gelderland. 24/7 spoedservice voor groepenkasten, zonnepanelen, thuisbatterijen en laadpalen. Vakwerk volgens NEN 1010 en NEN 3140.
         </p>
         <div class="mt-5 space-y-2.5 text-sm">
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors font-semibold">
@@ -35,8 +35,8 @@ const year = new Date().getFullYear();
       <div class="lg:col-span-4">
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-2 text-white">Diensten</h3>
         {serviceCategories.map((cat) => (
-          <details class="group border-b border-white/10 py-2">
-            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-semibold text-sm text-gray-300 hover:text-white transition-colors select-none">
+          <details class="group rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden mt-1.5">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-semibold text-sm text-gray-300 hover:text-white transition-colors select-none px-3 py-2.5">
               <span class="flex items-center gap-2 min-w-0">
                 <Icon name={cat.icon} class="w-4 h-4 text-brand-primary shrink-0" />
                 <span class="truncate">{cat.name}</span>
@@ -44,18 +44,20 @@ const year = new Date().getFullYear();
               </span>
               <Icon name="chevronDown" class="w-4 h-4 text-gray-500 shrink-0 transition-transform group-open:rotate-180" />
             </summary>
-            <ul class="mt-2 space-y-1.5 pb-1">
+            <ul class="px-3 pb-2.5 space-y-1.5">
               {services.filter((s) => s.category === cat.slug).map((s) => (
                 <li><a href={`/diensten/${s.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{s.name}</a></li>
               ))}
             </ul>
           </details>
         ))}
+        <a href="/#alle-diensten" class="inline-block mt-3 text-sm font-bold text-brand-primary hover:text-white transition-colors">Alle diensten bekijken →</a>
       </div>
 
       <div class="lg:col-span-3">
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-4 text-white">Werkgebied</h3>
-        <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1.5">
+          <a href="/" class="text-sm font-bold text-brand-primary hover:text-white transition-colors col-span-2">{company.city} (Hoofdvestiging)</a>
           {locations.map((l) => (
             <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{l.name}</a>
           ))}
@@ -73,6 +75,9 @@ const year = new Date().getFullYear();
         </div>
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Pagina's</h3>
         <ul class="space-y-2">
+          {videoAdvies.map((v) => (
+            <li><a href={`/${v.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Video: {v.label}</a></li>
+          ))}
           <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Over Ons</a></li>
           <li><a href="/contact" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Contact</a></li>
           <li><a href="/blog" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Blog</a></li>

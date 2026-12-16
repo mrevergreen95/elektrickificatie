@@ -9,28 +9,98 @@ interface Props {
 
 const { preselectedService = '', formId = 'lead-form' } = Astro.props;
 
-const vraag1: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
-  default: {
-    tekst: 'Wat is de situatie?',
+const vraag1Map: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
+  'groepenkasten-meterkasten': {
+    tekst: 'Wat speelt er in uw meterkast?',
     opties: [
-      { label: 'Acuut probleem / schade', icon: 'alert' },
-      { label: 'Probleem dat verergert', icon: 'clock' },
-      { label: 'Renovatie of verbouwing', icon: 'home' },
-      { label: 'Oriënterend advies', icon: 'clipboard' },
+      { label: 'Oude groepenkast vervangen', icon: 'bolt' },
+      { label: 'Extra groep(en) / Perilex nodig', icon: 'plug' },
+      { label: 'Verzwaren van 1-fase naar 3-fase', icon: 'gauge' },
+      { label: 'Stroom of aardlek valt uit', icon: 'alert' },
+    ],
+  },
+  'storingen-service-onderhoud': {
+    tekst: 'Wat voor storing ervaart u?',
+    opties: [
+      { label: 'Volledige of gedeeltelijke stroomuitval', icon: 'alert' },
+      { label: 'Aardlekschakelaar of groep slaat uit', icon: 'bolt' },
+      { label: 'Kortsluiting / brandlucht in elektra', icon: 'flame' },
+      { label: 'Periodiek onderhoud of diagnose', icon: 'wrench' },
+    ],
+  },
+  'zonnepanelen-zonne-energie': {
+    tekst: 'Wat is uw wens voor zonnepanelen?',
+    opties: [
+      { label: 'Nieuwe zonnepanelen (schuin dak)', icon: 'sun' },
+      { label: 'Nieuwe zonnepanelen (plat dak)', icon: 'home' },
+      { label: 'Bestaand systeem uitbreiden / omvormer', icon: 'refresh' },
+      { label: 'Zakelijk zonnedak (B2B)', icon: 'factory' },
+    ],
+  },
+  'thuisbatterijen-energieopslag': {
+    tekst: 'Welke opslagoplossing zoekt u?',
+    opties: [
+      { label: 'Thuisbatterij bij bestaande zonnepanelen', icon: 'battery' },
+      { label: 'Zonnepanelen + thuisbatterij compleet', icon: 'sun' },
+      { label: 'Noodstroom / back-up voorziening', icon: 'bolt' },
+      { label: 'Zakelijke BESS / peak shaving', icon: 'factory' },
+    ],
+  },
+  'laadpalen-laadinfrastructuur': {
+    tekst: 'Waarvoor zoekt u een laadoplossing?',
+    opties: [
+      { label: 'Laadpaal thuis op eigen oprit', icon: 'plug' },
+      { label: 'Slim laden op eigen zonnepanelen', icon: 'sun' },
+      { label: 'Zakelijk laadplein / meerdere laders', icon: 'factory' },
+      { label: 'AC/DC-snellader of onderhoud', icon: 'gauge' },
+    ],
+  },
+  'industriele-zakelijke-elektra': {
+    tekst: 'Waarmee kunnen wij uw organisatie helpen?',
+    opties: [
+      { label: 'Scope 10 / NEN 1010 / NEN 3140 keuring of herstel', icon: 'shield' },
+      { label: 'Bedrijfshal / industriële installatie', icon: 'factory' },
+      { label: 'Besturingskast of PLC-techniek', icon: 'cpu' },
+      { label: 'Freelance elektricien / projectinhuur', icon: 'user' },
+    ],
+  },
+  'inspecties-metingen-veiligheid': {
+    tekst: 'Waarmee kunnen wij uw organisatie helpen?',
+    opties: [
+      { label: 'Scope 10 / NEN 1010 / NEN 3140 keuring of herstel', icon: 'shield' },
+      { label: 'Bedrijfshal / industriële installatie', icon: 'factory' },
+      { label: 'Besturingskast of PLC-techniek', icon: 'cpu' },
+      { label: 'Freelance elektricien / projectinhuur', icon: 'user' },
+    ],
+  },
+  default: {
+    tekst: 'Wat voor werkzaamheden wilt u laten uitvoeren?',
+    opties: [
+      { label: 'Nieuwe installatie of uitbreiding', icon: 'bolt' },
+      { label: 'Verbouwing of renovatie (keuken/badkamer/woning)', icon: 'home' },
+      { label: 'Verduurzaming & slim energiemanagement', icon: 'battery' },
+      { label: 'Advies en maatwerkofferte', icon: 'clipboard' },
     ],
   },
 };
 
-const vraag2: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
-  default: {
-    tekst: 'Om wat voor woning gaat het?',
-    opties: [
-      { label: 'Eigen huis', icon: 'home' },
-      { label: 'Huurwoning', icon: 'user' },
-      { label: 'Bedrijf / commerciël', icon: 'construction' },
-      { label: 'Verenigingsgebouw / VvE', icon: 'list' },
-    ],
-  },
+const categoryBySlug: Record<string, string> = {};
+services.forEach((s) => { if (s.category) categoryBySlug[s.slug] = s.category; });
+const vraag1Key = preselectedService ? (categoryBySlug[preselectedService] || 'default') : 'default';
+const vraag1 = vraag1Map[vraag1Key] || vraag1Map.default;
+const vraag1Options = vraag1Map.default.opties.concat(
+  Object.entries(vraag1Map)
+    .filter(([k]) => k !== 'default')
+    .map(([k, v]) => ({ cat: k, ...v }))
+);
+const vraag2 = {
+  tekst: 'Om wat voor pand en aansluiting gaat het?',
+  opties: [
+    { label: 'Woning (1-fase aansluiting)', icon: 'home' },
+    { label: 'Woning (3-fase aansluiting)', icon: 'gauge' },
+    { label: 'Woning (aansluiting onbekend)', icon: 'user' },
+    { label: 'Bedrijfspand / bedrijfshal / VvE', icon: 'factory' },
+  ],
 };
 ---
 
@@ -81,6 +151,15 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
             </span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
           </button>
+
+          <button type="button" data-goto="besparing_keuze" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all text-left group hover:border-amber-500 hover:bg-amber-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 text-amber-600 group-hover:bg-amber-100 transition-colors"><Icon name="calculator" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Doe de besparingscheck</span>
+              <span class="block text-gray-500 text-xs">Bereken uw voordeel: zonnepanelen, thuisbatterij of warmtepomp</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+          </button>
         </div>
       </div>
 
@@ -91,20 +170,20 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
           {services.map((s) => (
             <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <Icon name={s.icon} class="w-4.5 h-4.5 w-5 h-5 text-brand-primary shrink-0" />
+              <Icon name={s.icon} class="w-5 h-5 text-brand-primary shrink-0" />
               <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Stap 2-3: vragen */}
+      {/* Stap 2: vraag 1 */}
       <div data-step="vraag1" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag1-tekst>Wat is de situatie?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag1-tekst>{vraag1.tekst}</h3>
         <div class="space-y-2.5" data-vraag1-opties>
-          {vraag1.default.opties.map((o) => (
+          {vraag1.opties.map((o) => (
             <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-4.5 h-4.5 w-5 h-5" /></span>
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-5 h-5" /></span>
               <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
             </button>
@@ -112,10 +191,11 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         </div>
       </div>
 
+      {/* Stap 3: vraag 2 */}
       <div data-step="vraag2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor woning gaat het?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>{vraag2.tekst}</h3>
         <div class="space-y-2.5" data-vraag2-opties>
-          {vraag2.default.opties.map((o) => (
+          {vraag2.opties.map((o) => (
             <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
               <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-5 h-5" /></span>
               <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
@@ -144,12 +224,181 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
             <span class="text-sm font-bold text-text-dark flex-1">Binnenkort</span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
-          <button type="button" data-choice="Geen haast / Oriënterend" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+          <button type="button" data-choice="Oriënterend / op planning" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
             <span class="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center shrink-0"><Icon name="clipboard" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Geen haast / Oriënterend</span>
+            <span class="text-sm font-bold text-text-dark flex-1">Oriënterend / op planning</span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
         </div>
+      </div>
+
+      {/* Besparingscheck: keuze */}
+      <div data-step="besparing_keuze" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-4">Wat wilt u berekenen?</h3>
+        <div class="space-y-2.5">
+          <button type="button" data-besparing="zonnepanelen" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="sun" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Zonnepanelen</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-besparing="thuisbatterij" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Icon name="battery" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Thuisbatterij</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-besparing="warmtepomp" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0"><Icon name="flame" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Warmtepomp</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+        </div>
+      </div>
+
+      {/* Besparingscheck: zonnepanelen invoer */}
+      <div data-step="besparing_zonnepanelen" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Zonnepanelen besparingscheck</h3>
+        <p class="text-sm text-gray-500 mb-4">Vul uw situatie in voor een directe schatting.</p>
+        <label class="block text-xs font-bold text-text-dark mb-1">Jaarlijks stroomverbruik (kWh)</label>
+        <input data-besparing-invoer="verbruik" type="number" value="3500" min="500" max="25000" class="w-full lf-input" style="padding-top: 0.875rem;" />
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Dakrichting</label>
+        <select data-besparing-invoer="richting" class="w-full lf-input" style="padding-top: 0.875rem;">
+          <option value="0.95">Zuid (maximale zon)</option>
+          <option value="0.85">Oost / West</option>
+          <option value="0.88">Plat dak (10°–15° opstelling)</option>
+        </select>
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Gewenst aantal panelen</label>
+        <input data-besparing-invoer="aantal" type="number" value="10" min="1" max="60" class="w-full lf-input" style="padding-top: 0.875rem;" />
+        <p class="text-xs text-gray-400 mt-2">Berekend op 430 Wp per paneel.</p>
+        <button type="button" data-besparing-bereken="zonnepanelen" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          <Icon name="calculator" class="w-4 h-4" />
+          Bereken mijn besparing
+        </button>
+      </div>
+
+      {/* Besparingscheck: zonnepanelen resultaat */}
+      <div data-step="besparing_zonnepanelen_resultaat" class="hidden">
+        <div class="text-center py-2">
+          <span class="inline-flex w-12 h-12 rounded-full bg-amber-50 text-amber-600 items-center justify-center mb-3"><Icon name="sun" class="w-6 h-6" /></span>
+          <h3 class="font-extrabold text-lg text-text-dark">Uw geschatte voordeel</h3>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 my-4">
+          <div class="bg-brand-tint rounded-xl p-4 text-center">
+            <p class="text-2xl font-extrabold text-brand-primary" data-besparing-uitkomst="euro">–</p>
+            <p class="text-xs font-semibold text-gray-500 mt-0.5">besparing per jaar</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-lg font-extrabold text-text-dark" data-besparing-uitkomst="kwh">–</p>
+              <p class="text-[11px] font-semibold text-gray-500">jaaropbrengst</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-lg font-extrabold text-text-dark" data-besparing-uitkomst="dekking">–</p>
+              <p class="text-[11px] font-semibold text-gray-500">verbruiksdekking</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-besparing-offerte="zonnepanelen" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          Vrijblijvende offerte aanvragen
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Besparingscheck: thuisbatterij invoer */}
+      <div data-step="besparing_thuisbatterij" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Thuisbatterij besparingscheck</h3>
+        <p class="text-sm text-gray-500 mb-4">Vul uw situatie in voor een directe schatting.</p>
+        <label class="block text-xs font-bold text-text-dark mb-1">Aantal (geplande) zonnepanelen</label>
+        <input data-besparing-invoer="panelen" type="number" value="12" min="1" max="60" class="w-full lf-input" style="padding-top: 0.875rem;" />
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Jaarlijks stroomverbruik (kWh)</label>
+        <input data-besparing-invoer="verbruik" type="number" value="4000" min="500" max="25000" class="w-full lf-input" style="padding-top: 0.875rem;" />
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Type energiecontract</label>
+        <select data-besparing-invoer="contract" class="w-full lf-input" style="padding-top: 0.875rem;">
+          <option value="vast">Vast of variabel contract</option>
+          <option value="dynamisch">Dynamisch uurtarief contract (slim EMS)</option>
+        </select>
+        <button type="button" data-besparing-bereken="thuisbatterij" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          <Icon name="calculator" class="w-4 h-4" />
+          Bereken mijn voordeel
+        </button>
+      </div>
+
+      {/* Besparingscheck: thuisbatterij resultaat */}
+      <div data-step="besparing_thuisbatterij_resultaat" class="hidden">
+        <div class="text-center py-2">
+          <span class="inline-flex w-12 h-12 rounded-full bg-blue-50 text-blue-600 items-center justify-center mb-3"><Icon name="battery" class="w-6 h-6" /></span>
+          <h3 class="font-extrabold text-lg text-text-dark">Uw geschat voordeel</h3>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 my-4">
+          <div class="bg-brand-tint rounded-xl p-4 text-center">
+            <p class="text-2xl font-extrabold text-brand-primary" data-besparing-uitkomst="euro">–</p>
+            <p class="text-xs font-semibold text-gray-500 mt-0.5">geschat voordeel per jaar (richting 2027)</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-lg font-extrabold text-text-dark" data-besparing-uitkomst="kwh">–</p>
+              <p class="text-[11px] font-semibold text-gray-500">aanbevolen opslag</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-lg font-extrabold text-text-dark" data-besparing-uitkomst="eigen">–</p>
+              <p class="text-[11px] font-semibold text-gray-500">eigen zonnestroomgebruik</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-besparing-offerte="thuisbatterij" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          Batterij-advies & offerte aanvragen
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Besparingscheck: warmtepomp invoer */}
+      <div data-step="besparing_warmtepomp" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Warmtepomp besparingscheck</h3>
+        <p class="text-sm text-gray-500 mb-4">Vul uw situatie in voor een directe schatting.</p>
+        <label class="block text-xs font-bold text-text-dark mb-1">Jaarlijks gasverbruik (m³)</label>
+        <input data-besparing-invoer="gas" type="number" value="1400" min="200" max="10000" class="w-full lf-input" style="padding-top: 0.875rem;" />
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Type warmtepomp</label>
+        <select data-besparing-invoer="systeem" class="w-full lf-input" style="padding-top: 0.875rem;">
+          <option value="hybride">Hybride warmtepomp</option>
+          <option value="all-electric">All-electric warmtepomp</option>
+        </select>
+        <label class="block text-xs font-bold text-text-dark mb-1 mt-3">Huidige meterkastaansluiting</label>
+        <select data-besparing-invoer="aansluiting" class="w-full lf-input" style="padding-top: 0.875rem;">
+          <option value="1-fase">1-fase</option>
+          <option value="3-fase">3-fase</option>
+          <option value="onbekend">Onbekend / advies gewenst</option>
+        </select>
+        <button type="button" data-besparing-bereken="warmtepomp" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          <Icon name="calculator" class="w-4 h-4" />
+          Bereken mijn besparing
+        </button>
+      </div>
+
+      {/* Besparingscheck: warmtepomp resultaat */}
+      <div data-step="besparing_warmtepomp_resultaat" class="hidden">
+        <div class="text-center py-2">
+          <span class="inline-flex w-12 h-12 rounded-full bg-orange-50 text-orange-600 items-center justify-center mb-3"><Icon name="flame" class="w-6 h-6" /></span>
+          <h3 class="font-extrabold text-lg text-text-dark">Uw geschatte besparing</h3>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 my-4">
+          <div class="bg-brand-tint rounded-xl p-4 text-center">
+            <p class="text-2xl font-extrabold text-brand-primary" data-besparing-uitkomst="euro">–</p>
+            <p class="text-xs font-semibold text-gray-500 mt-0.5">geschatte besparing per jaar</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-lg font-extrabold text-text-dark" data-besparing-uitkomst="gas">–</p>
+              <p class="text-[11px] font-semibold text-gray-500">gasreductie (m³/jaar)</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3.5 text-center">
+              <p class="text-xs font-extrabold text-text-dark leading-snug" data-besparing-uitkomst="meterkast">–</p>
+              <p class="text-[11px] font-semibold text-gray-500 mt-1">meterkast-advies</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-besparing-offerte="warmtepomp" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          Elektra & meterkast offerte aanvragen
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
       </div>
 
       {/* Stap 5: contact */}
@@ -217,7 +466,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
                 <label class="lf-label">Korte omschrijving van de situatie (optioneel)</label>
               </div>
               <label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all">
-                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-4.5 h-4.5 w-5 h-5" /></span>
+                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span>
                 <span class="text-xs font-semibold text-gray-600">Foto toevoegen (optioneel)</span>
               </label>
               <input type="file" id="lf-foto" accept="image/*" class="hidden" />
@@ -320,12 +569,12 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
 </div>
 
 <script>
-  import { company } from '@/lib/data';
+  import { company, services } from '@/lib/data';
 
-  // LeadForm logic — instantiated per component via data attributes on wrapper
   (function initLeadForm() {
     const widgets = document.querySelectorAll('[data-leadform]');
     widgets.forEach(initWidget);
+
     function initWidget(scope: Element) {
       if (!scope) return;
       const q = <T extends Element>(sel: string): T => scope.querySelector(sel) as T;
@@ -338,17 +587,12 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       const views = qa('[data-step]');
       const footer = q('#lf-footer') as HTMLElement;
 
-      const state = {
-        step: '0',
-        flow: 'standaard',
-        service: '',
-        serviceSlug: '',
+      const state: Record<string, any> = {
+        step: '0', flow: 'standaard', service: '', serviceSlug: '',
         voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '',
         adres: '', postcode: '', woonplaats: '', omschrijving: '',
-        vraag1_tekst: '', vraag1_antwoord: '',
-        vraag2_tekst: '', vraag2_antwoord: '',
-        vraag3_tekst: '', vraag3_antwoord: '',
-        fax_number: '',
+        vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '',
+        vraag3_tekst: '', vraag3_antwoord: '', fax_number: '',
       };
       let compressedPhotoBase64: string | null = null;
       let selectedFileName = '';
@@ -356,15 +600,28 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       let block2Unlocked = false;
       let block3Unlocked = false;
 
-      const stepOrder = ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact', 'snel_contact', 'success'];
+      const standardFlow = ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact'];
+      const besparingFlow: Record<string, string[]> = {
+        zonnepanelen: ['0', 'besparing_keuze', 'besparing_zonnepanelen', 'besparing_zonnepanelen_resultaat', 'vraag3', 'contact'],
+        thuisbatterij: ['0', 'besparing_keuze', 'besparing_thuisbatterij', 'besparing_thuisbatterij_resultaat', 'vraag3', 'contact'],
+        warmtepomp: ['0', 'besparing_keuze', 'besparing_warmtepomp', 'besparing_warmtepomp_resultaat', 'vraag3', 'contact'],
+      };
+      let currentFlowSteps = standardFlow;
       const stepProgress: Record<string, number> = {
-        '0': 8, 'intake_start': 25, 'vraag1': 45, 'vraag2': 60, 'vraag3': 75,
-        'contact': 80, 'snel_contact': 80, 'success': 100,
+        '0': 8, intake_start: 25, vraag1: 45, vraag2: 60, vraag3: 75,
+        contact: 80, snel_contact: 80, success: 100,
+        besparing_keuze: 20, besparing_zonnepanelen: 40, besparing_zonnepanelen_resultaat: 65,
+        besparing_thuisbatterij: 40, besparing_thuisbatterij_resultaat: 65,
+        besparing_warmtepomp: 40, besparing_warmtepomp_resultaat: 65,
       };
       const stepLabelMap: Record<string, string> = {
-        '0': 'Stap 1 van 6', 'intake_start': 'Stap 2 van 6', 'vraag1': 'Stap 3 van 6',
-        'vraag2': 'Stap 4 van 6', 'vraag3': 'Stap 5 van 6', 'contact': 'Laatste stap',
-        'snel_contact': 'Laatste stap', 'success': 'Voltooid',
+        '0': 'Stap 1 van 6', intake_start: 'Stap 2 van 6', vraag1: 'Stap 3 van 6',
+        vraag2: 'Stap 4 van 6', vraag3: 'Stap 5 van 6', contact: 'Laatste stap',
+        snel_contact: 'Laatste stap', success: 'Voltooid',
+        besparing_keuze: 'Besparingscheck', besparing_zonnepanelen: 'Besparingscheck',
+        besparing_zonnepanelen_resultaat: 'Uw resultaat', besparing_thuisbatterij: 'Besparingscheck',
+        besparing_thuisbatterij_resultaat: 'Uw resultaat', besparing_warmtepomp: 'Besparingscheck',
+        besparing_warmtepomp_resultaat: 'Uw resultaat',
       };
 
       function show(step: string) {
@@ -385,19 +642,110 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       }
 
       backBtn.addEventListener('click', () => {
-        const flow = state.flow === 'snel' ? ['0', 'snel_contact'] : ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact'];
-        const idx = flow.indexOf(state.step);
-        if (idx > 0) show(flow[idx - 1]);
+        if (state.flow === 'snel') { show('0'); return; }
+        const idx = currentFlowSteps.indexOf(state.step);
+        if (idx > 0) show(currentFlowSteps[idx - 1]);
+        else show('0');
       });
 
       qa('[data-goto]').forEach((b) => b.addEventListener('click', () => {
         const target = (b as HTMLElement).dataset.goto!;
-        if (target === 'intake_start' && preselectedService) {
+        const preselected = (scope as HTMLElement).dataset.preselected || '';
+        if (target === 'intake_start' && preselected) {
+          state.flow = 'standaard';
+          currentFlowSteps = standardFlow;
           show('vraag1');
           return;
         }
         state.flow = target === 'snel_contact' ? 'snel' : 'standaard';
+        currentFlowSteps = state.flow === 'snel' ? ['0', 'snel_contact'] : standardFlow;
         show(target);
+      }));
+
+      qa('[data-besparing]').forEach((b) => b.addEventListener('click', () => {
+        const kind = (b as HTMLElement).dataset.besparing!;
+        state.flow = 'besparingscheck_' + kind;
+        currentFlowSteps = besparingFlow[kind] || standardFlow;
+        show('besparing_' + kind);
+      }));
+
+      qa('[data-besparing-bereken]').forEach((b) => b.addEventListener('click', () => {
+        const kind = (b as HTMLElement).dataset.besparingBereken!;
+        runBesparing(kind);
+      }));
+
+      function getInvoer(root: string, name: string): HTMLInputElement | null {
+        return scope.querySelector(`[data-step="${root}"] [data-besparing-invoer="${name}"]`) as HTMLInputElement | null;
+      }
+
+      function setUitkomst(stepEl: string, key: string, value: string) {
+        const stepView = scope.querySelector(`[data-step="${stepEl}"]`);
+        if (!stepView) return;
+        const el = stepView.querySelector(`[data-besparing-uitkomst="${key}"]`);
+        if (el) el.textContent = value;
+      }
+
+      function runBesparing(kind: string) {
+        if (kind === 'zonnepanelen') {
+          const verbruik = Math.max(500, parseInt(getInvoer('besparing_zonnepanelen', 'verbruik')?.value || '3500', 10) || 3500);
+          const richting = getInvoer('besparing_zonnepanelen', 'richting')?.value || '0.95';
+          const aantal = Math.max(1, parseInt(getInvoer('besparing_zonnepanelen', 'aantal')?.value || '10', 10) || 10);
+          const factor = parseFloat(richting);
+          const opbrengstKwh = Math.round(aantal * 430 * factor);
+          const besparingEuro = Math.round(opbrengstKwh * 0.3);
+          const dekkingPct = Math.min(130, Math.round((opbrengstKwh / Math.max(500, verbruik)) * 100));
+          setUitkomst('besparing_zonnepanelen_resultaat', 'euro', '€ ' + besparingEuro + ' / jaar');
+          setUitkomst('besparing_zonnepanelen_resultaat', 'kwh', opbrengstKwh.toLocaleString('nl-NL') + ' kWh');
+          setUitkomst('besparing_zonnepanelen_resultaat', 'dekking', dekkingPct + '%');
+          state.service = 'Zonnepanelen leveren, plaatsen & uitbreiden';
+          state.serviceSlug = 'zonnepanelen-installeren';
+          state.vraag1_tekst = 'Zonnepanelen Check';
+          state.vraag1_antwoord = aantal + ' panelen (' + (factor === 0.95 ? 'Zuid' : factor === 0.85 ? 'Oost/West' : 'Plat dak') + '), verbruik ' + verbruik + ' kWh';
+          state.vraag2_tekst = 'Berekend potentieel';
+          state.vraag2_antwoord = '€' + besparingEuro + '/jr (' + opbrengstKwh + ' kWh, ' + dekkingPct + '% dekking)';
+        } else if (kind === 'thuisbatterij') {
+          const panelen = Math.max(1, parseInt(getInvoer('besparing_thuisbatterij', 'panelen')?.value || '12', 10) || 12);
+          const verbruik = Math.max(500, parseInt(getInvoer('besparing_thuisbatterij', 'verbruik')?.value || '4000', 10) || 4000);
+          const contract = getInvoer('besparing_thuisbatterij', 'contract')?.value || 'vast';
+          const opwekKwh = panelen * 380;
+          const adviesKwh = opwekKwh <= 3000 ? 5 : opwekKwh <= 5500 ? 10 : 15;
+          const extraEigenKwh = Math.round(Math.min(opwekKwh * 0.4, adviesKwh * 260));
+          const emsBonus = contract === 'dynamisch' ? Math.round(adviesKwh * 38) : 0;
+          const jaarVoordeel = Math.round(extraEigenKwh * 0.28) + emsBonus;
+          const eigenGebruikPct = opwekKwh > 0 ? Math.min(85, Math.round(32 + (extraEigenKwh / opwekKwh) * 100)) : 65;
+          setUitkomst('besparing_thuisbatterij_resultaat', 'euro', '€ ' + jaarVoordeel + ' / jaar');
+          setUitkomst('besparing_thuisbatterij_resultaat', 'kwh', adviesKwh + ' kWh');
+          setUitkomst('besparing_thuisbatterij_resultaat', 'eigen', '± ' + eigenGebruikPct + '%');
+          state.service = 'Thuisbatterij leveren, installeren & koppelen';
+          state.serviceSlug = 'thuisbatterij-installeren';
+          state.vraag1_tekst = 'Thuisbatterij Check';
+          state.vraag1_antwoord = panelen + ' panelen, verbruik ' + verbruik + ' kWh, ' + (contract === 'dynamisch' ? 'dynamisch contract' : 'vast/variabel contract');
+          state.vraag2_tekst = 'Berekend voordeel';
+          state.vraag2_antwoord = '€' + jaarVoordeel + '/jr, ' + adviesKwh + ' kWh opslag, ±' + eigenGebruikPct + '% eigen gebruik';
+        } else if (kind === 'warmtepomp') {
+          const gasM3 = Math.max(200, parseInt(getInvoer('besparing_warmtepomp', 'gas')?.value || '1400', 10) || 1400);
+          const systeem = getInvoer('besparing_warmtepomp', 'systeem')?.value || 'hybride';
+          const aansluiting = getInvoer('besparing_warmtepomp', 'aansluiting')?.value || 'onbekend';
+          const factor = systeem === 'all-electric' ? 0.95 : 0.65;
+          const bespaardGasM3 = Math.round(gasM3 * factor);
+          const extraStroomKwh = Math.round((bespaardGasM3 * 8.8) / 4.0);
+          const nettoBesparingEuro = Math.max(150, Math.round(bespaardGasM3 * 1.35 - extraStroomKwh * 0.28));
+          const meterkastAdvies = (systeem === 'all-electric' || aansluiting !== '3-fase') ? '3-fase + aparte krachtgroep' : 'Aparte warmtepompgroep (NEN 1010)';
+          setUitkomst('besparing_warmtepomp_resultaat', 'euro', '€ ' + nettoBesparingEuro + ' / jaar');
+          setUitkomst('besparing_warmtepomp_resultaat', 'gas', '-' + bespaardGasM3.toLocaleString('nl-NL') + ' m³');
+          setUitkomst('besparing_warmtepomp_resultaat', 'meterkast', meterkastAdvies);
+          state.service = 'Installatie voorbereiden op warmtepomp & netcongestie';
+          state.serviceSlug = 'installatie-voorbereiden-warmtepomp';
+          state.vraag1_tekst = 'Warmtepomp Check';
+          state.vraag1_antwoord = gasM3 + ' m³ gas, ' + (systeem === 'all-electric' ? 'all-electric' : 'hybride') + ', aansluiting ' + aansluiting;
+          state.vraag2_tekst = 'Berekende besparing';
+          state.vraag2_antwoord = '€' + nettoBesparingEuro + '/jr, -' + bespaardGasM3 + ' m³ gas, advies: ' + meterkastAdvies;
+        }
+        show('besparing_' + kind + '_resultaat');
+      }
+
+      qa('[data-besparing-offerte]').forEach((b) => b.addEventListener('click', () => {
+        show('vraag3');
       }));
 
       // Service selection
@@ -434,7 +782,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const postcodeRe = /^[1-9][0-9]{3}\s?[A-Za-z]{2}$/;
 
-      function validPhone(v: string) { return (v.replace(/\D/g, '').length >= 10) && phoneRe.test(v.trim()); }
+      function validPhone(v: string) { return v.replace(/\D/g, '').length >= 10 && phoneRe.test(v.trim()); }
 
       function checkBlocks() {
         if (state.flow === 'snel') return;
@@ -457,7 +805,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           const el = scope.querySelector(`[name="${n}"]`) as HTMLInputElement | null;
           if (!el) return;
           const update = () => {
-            (state as any)[n] = el.value;
+            state[n] = el.value;
             if (n === 'fax_number') return;
             checkBlocks();
           };
@@ -522,6 +870,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       function hideError(elId = 'lf-error') { q(`#${elId}`)?.classList.add('hidden'); }
 
       function buildPayload() {
+        const fullName = `${state.voornaam || ''} ${state.achternaam || ''}`.trim() || state.sc_voornaam || 'Website Klant';
         return {
           lead_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
           submitted_at: new Date().toISOString(),
@@ -530,20 +879,21 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           bedrijfsnaam: company.name,
           ontvanger_email: company.leadEmail,
           telegram_chat_id: company.telegramChatId || '',
-          portal_url: company.portalUrl || ('https://' + company.clientId + '.leadswebdashagency.nl/api/leads'),
+          portal_url: company.portalUrl,
           review_url: company.reviewUrl || (window.location.origin + '/review'),
           source_url: window.location.href,
-          naam: ((state as any).voornaam || (state as any).sc_voornaam || '') + ' ' + ((state as any).achternaam || ''),
-          voornaam: (state as any).voornaam || (state as any).sc_voornaam || '',
-          achternaam: (state as any).achternaam || '',
-          telefoon: (state as any).telefoonnummer || (state as any).sc_telefoon || '',
-          telefoonnummer: (state as any).telefoonnummer || (state as any).sc_telefoon || '',
-          email: (state as any).emailadres || (state as any).sc_email || '',
-          emailadres: (state as any).emailadres || (state as any).sc_email || '',
-          straat: (state as any).adres || '',
-          postcode: (state as any).postcode || '',
-          woonplaats: (state as any).woonplaats || '',
-          omschrijving: (state as any).omschrijving || (state as any).sc_omschrijving || '',
+          naam: fullName,
+          voornaam: state.voornaam || state.sc_voornaam || '',
+          achternaam: state.achternaam || '',
+          telefoon: state.telefoonnummer || state.sc_telefoon || '',
+          telefoonnummer: state.telefoonnummer || state.sc_telefoon || '',
+          email: state.emailadres || state.sc_email || '',
+          emailadres: state.emailadres || state.sc_email || '',
+          address: state.adres || '',
+          straat: state.adres || '',
+          postcode: state.postcode || '',
+          woonplaats: state.woonplaats || '',
+          omschrijving: state.omschrijving || state.sc_omschrijving || '',
           service: state.service,
           serviceSlug: state.serviceSlug,
           flow: state.flow || 'standaard',
@@ -593,20 +943,19 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           const errId = isSnel ? 'lf-error-sc' : 'lf-error';
           hideError(errId);
 
-          // Validation
           if (isSnel) {
-            if (((state as any).sc_voornaam || '').length < 2) return showError('Vul uw voornaam in.', errId);
-            if (!validPhone((state as any).sc_telefoon || '')) return showError('Vul een geldig telefoonnummer in.', errId);
+            if ((state.sc_voornaam || '').length < 2) return showError('Vul uw voornaam in.', errId);
+            if (!validPhone(state.sc_telefoon || '')) return showError('Vul een geldig telefoonnummer in.', errId);
             const privacy = q('#lf-privacy-sc') as HTMLInputElement;
             if (privacy && !privacy.checked) return showError('Ga akkoord met de privacyverklaring om verder te gaan.', errId);
           } else {
-            if ((state as any).voornaam.length < 2) return showError('Vul uw voornaam in.', errId);
-            if ((state as any).achternaam.length < 2) return showError('Vul uw achternaam in.', errId);
-            if (!validPhone((state as any).telefoonnummer)) return showError('Vul een geldig telefoonnummer in (06..., 0... of +31...).', errId);
-            if (!emailRe.test((state as any).emailadres)) return showError('Vul een geldig e-mailadres in.', errId);
-            if ((state as any).adres.length < 3) return showError('Vul uw straat en huisnummer in.', errId);
-            if (!postcodeRe.test((state as any).postcode)) return showError('Vul een geldige postcode in (bijv. 6417 CA).', errId);
-            if ((state as any).woonplaats.length < 2) return showError('Vul uw woonplaats in.', errId);
+            if (state.voornaam.length < 2) return showError('Vul uw voornaam in.', errId);
+            if (state.achternaam.length < 2) return showError('Vul uw achternaam in.', errId);
+            if (!validPhone(state.telefoonnummer)) return showError('Vul een geldig telefoonnummer in (06..., 0... of +31...).', errId);
+            if (!emailRe.test(state.emailadres)) return showError('Vul een geldig e-mailadres in.', errId);
+            if (state.adres.length < 3) return showError('Vul uw straat en huisnummer in.', errId);
+            if (!postcodeRe.test(state.postcode)) return showError('Vul een geldige postcode in (bijv. 6627 AG).', errId);
+            if (state.woonplaats.length < 2) return showError('Vul uw woonplaats in.', errId);
             const privacy = q('#lf-privacy') as HTMLInputElement;
             if (privacy && !privacy.checked) return showError('Ga akkoord met de privacyverklaring om verder te gaan.', errId);
           }
@@ -630,7 +979,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
             if (payload.foto_base64 === null && compressedPhotoBase64) {
               (q('#lf-fallback-note') as HTMLElement)?.classList.remove('hidden');
             }
-            compressedPhotoBase64 = payload.foto_base64;
             show('success');
           } catch {
             queueOffline(payload);
@@ -673,6 +1021,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         state.vraag3_tekst = ''; state.vraag3_antwoord = '';
         compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null;
         block2Unlocked = false; block3Unlocked = false;
+        currentFlowSteps = standardFlow;
         qa('input').forEach((i) => { (i as HTMLInputElement).value = ''; });
         qa('textarea').forEach((t) => { (t as HTMLTextAreaElement).value = ''; });
         qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });

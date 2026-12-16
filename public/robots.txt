@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://abcloodgieter.nl/sitemap.xml
+Disallow: /bedankt
+Sitemap: https://elektrickificatie.nl/sitemap.xml

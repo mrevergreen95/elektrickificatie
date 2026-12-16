@@ -1,0 +1,99 @@
+---
+import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { videoAdvies, company } from '@/lib/data';
+
+const video = videoAdvies.find((v) => v.slug === 'thuisbatterij')?.video;
+
+const title = 'Thuisbatterij: hoe het werkt (video) | ElektRickificatie';
+const description = 'Wat doet een thuisbatterij en hoeveel eigen stroom verbruikt u ermee? Bekijk de video en bereken uw voordeel met de gratis besparingscheck.';
+
+const stappen = [
+  { t: 'Analyse van opwek & verbruik', d: 'Wij bekijken uw zonnepanelen, verbruikspatroon en meterinstelling en bepalen welke batterijcapaciteit realistisch bij uw situatie past.' },
+  { t: 'Advies over capaciteit & merk', d: 'U ontvangt onafhankelijk advies over capaciteit, EMS-functies en installatie — afgestemd op uw aansluiting en eventuele laadpaal of warmtepomp.' },
+  { t: 'Installatie & inregelen', d: 'Wij installeren de batterij, koppelen deze aan uw omvormer of meterkast en stellen het energiemanagement in zodat u maximaal eigen stroom verbruikt.' },
+];
+
+const punten = [
+  'Meer eigen verbruik van uw eigen zonnestroom, juist na de salderingsafschaffing',
+  'Onafhankelijk advies over capaciteit, merk en rendement',
+  'Compatibel met dynamische stroomcontracten en slim laden',
+  'Veilige installatie volgens NEN 1010 met certificaat bij oplevering',
+];
+
+const faqs = [
+  { q: 'Wat doet een thuisbatterij precies?', a: 'Een thuisbatterij slaat de stroom op die uw zonnepanelen overdag opwekken maar die u op dat moment niet verbruikt. Die energie gebruikt u in de avond en nacht, waardoor u minder stroom hoeft af te nemen van het net.' },
+  { q: 'Is een thuisbatterij rendabel met de salderingsafschaffing?', a: 'Met de afschaffing van de salderingsregeling wordt terugleveren minder aantrekkelijk en eigen verbruik juist waardevoller. Of een batterij voor u rendabel is hangt af van uw opwek, verbruik en gedrag — onze gratis besparingscheck rekent het binnen een minuut voor u uit.' },
+  { q: 'Welke capaciteit heeft mijn thuisbatterij nodig?', a: 'Dat hangt af van uw jaaropbrengst en verbruik. Als vuistregel geldt: kleinere installaties hebben vaak genoeg aan 5 kWh, grotere systemen met warmtepomp of laadpaal passen beter bij 10 tot 15 kWh. Wij rekenen het precies uit voor uw situatie.' },
+  { q: 'Werkt een thuisbatterij ook met een dynamisch contract?', a: 'Ja, juist dan is het interessant: met een slim EMS kunt u goedkope stroom uit het net opslaan en uw eigen zonnestroom in piekmomenten zelf gebruiken. Wij configureren dit tijdens de installatie.' },
+];
+---
+
+<ErlLandingLayout
+  title={title}
+  description={description}
+  keywords="thuisbatterij, thuisbatterij rendabel, energieopslag woning, salderingsregeling afschaffing, thuisbatterij video, elektricien thuisbatterij Maasbommel"
+  video={video}
+  eyebrow="Video-advies · 2 minuten"
+  heroTitle={`Thuisbatterij: eigen stroom<br /><em>op het juiste moment.</em>`}
+  heroSub="Overdag opwekken, 's avonds gebruiken. Zie in twee minuten hoe een thuisbatterij werkt, wat het oplevert en wanneer de investering voor u zinvol is."
+  ctaLabel="Bereken mijn voordeel — gratis check"
+>
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Wat u in de video ziet</h2>
+      <p class="erl-lead">Van batterijcel tot EMS-instelling: wij laten zien hoe opslag van zonne-energie technisch werkt en hoe u er als huishouden concreet van profiteert.</p>
+      <div class="erl-grid">
+        {punten.map((p) => (
+          <div class="erl-card">
+            <span class="erl-card-icon"><Icon name="check" class="w-5 h-5" /></span>
+            <h3>Concreet & eerlijk</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section">
+    <div class="erl-container">
+      <h2 class="erl-heading">Van analyse tot maximaal eigen verbruik</h2>
+      <p class="erl-lead">Wij stappen pas op het gas als uw opwek en verbruik in kaart zijn — zo voorkomt u een te dure of te kleine batterij.</p>
+      <div class="erl-steps">
+        {stappen.map((s) => (
+          <div class="erl-step">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="erl-price-band">
+        <p class="erl-price-label">Bereken het zelf</p>
+        <p class="erl-price-value">Gratis besparingscheck thuisbatterij</p>
+        <p>Vul uw aantal panelen, jaarverbruik en aansluiting in en zie direct hoeveel extra eigen stroom u realistisch verbruikt en welk jaarvoordeel dat oplevert — ook met een dynamisch contract.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading">Veelgestelde vragen over de thuisbatterij</h2>
+      <div class="erl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-final">
+    <div class="erl-container">
+      <h2 class="erl-heading">Ontdek wat een thuisbatterij voor u doet</h2>
+      <p class="erl-lead">Vraag vandaag uw gratis berekening aan. {company.name} — uw elektricien in {company.city} en heel Maas en Waal.</p>
+      <a href="/#lead-form" class="erl-hero-cta">Naar de besparingscheck</a>
+    </div>
+  </section>
+</ErlLandingLayout>
