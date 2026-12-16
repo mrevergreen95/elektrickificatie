@@ -4,8 +4,8 @@
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: radial-gradient(900px 500px at 85% 20%, rgba(46, 67, 255, 0.35), transparent 60%),
-    linear-gradient(160deg, #0b0d1a 0%, #141a4a 100%);
+  background: radial-gradient(900px 500px at 85% 20%, rgba(148, 193, 31, 0.22), transparent 60%),
+    linear-gradient(160deg, #0f1c33 0%, #172847 100%);
 }
 
 .erl-hero-inner {
@@ -29,9 +29,9 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f2c14e;
-  border: 1px solid rgba(242, 193, 78, 0.45);
-  background: rgba(242, 193, 78, 0.12);
+  color: #a9d92e;
+  border: 1px solid rgba(148, 193, 31, 0.45);
+  background: rgba(148, 193, 31, 0.12);
   border-radius: 999px;
   padding: 8px 18px;
   margin-bottom: 24px;
@@ -48,7 +48,7 @@
 
 .erl-hero-title em {
   font-style: normal;
-  color: #f2c14e;
+  color: #a9d92e;
 }
 
 .erl-hero-sub {
@@ -80,8 +80,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #f2c14e;
-  color: #0b0d1a;
+  background: #94c11f;
+  color: #0f1c33;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -117,14 +117,14 @@
 }
 
 .erl-btn--gold {
-  background: #f2c14e;
-  color: #0b0d1a;
-  box-shadow: 0 14px 30px -10px rgba(242, 193, 78, 0.5);
+  background: #94c11f;
+  color: #0f1c33;
+  box-shadow: 0 14px 30px -10px rgba(148, 193, 31, 0.5);
 }
 
 .erl-btn--gold:hover {
-  background: #ffd36b;
-  box-shadow: 0 20px 40px -12px rgba(242, 193, 78, 0.6);
+  background: #a9d92e;
+  box-shadow: 0 20px 40px -12px rgba(148, 193, 31, 0.6);
 }
 
 .erl-btn--whatsapp {
@@ -174,7 +174,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(11, 13, 26, 0.75);
+  background: rgba(15, 28, 51, 0.75);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
@@ -200,21 +200,21 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--brand, #2e43ff);
+  background: var(--brand, #172847);
   color: #fff;
   font-weight: 800;
   font-size: 16px;
   padding: 18px 36px;
   border-radius: 14px;
   text-decoration: none;
-  box-shadow: 0 18px 40px -12px rgba(46, 67, 255, 0.65);
+  box-shadow: 0 18px 40px -12px rgba(23, 40, 71, 0.65);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .erl-hero-cta:hover {
-  background: var(--brand-dark, #1524ac);
+  background: var(--brand-dark, #0f1c33);
   transform: translateY(-2px);
-  box-shadow: 0 24px 48px -14px rgba(46, 67, 255, 0.75);
+  box-shadow: 0 24px 48px -14px rgba(23, 40, 71, 0.75);
 }
 
 .erl-section {
@@ -263,7 +263,7 @@
 
 .erl-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(46, 67, 255, 0.4);
+  border-color: rgba(148, 193, 31, 0.55);
   box-shadow: 0 20px 40px -18px rgba(11, 13, 26, 0.25);
 }
 
@@ -271,8 +271,8 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: var(--brand-tint, #f2f0fe);
-  color: var(--brand, #2e43ff);
+  background: var(--brand-tint, #f3f9e2);
+  color: var(--brand, #172847);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -318,14 +318,14 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--brand, #2e43ff);
+  background: var(--brand, #172847);
   color: #fff;
   font-weight: 800;
   font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 22px -8px rgba(46, 67, 255, 0.6);
+  box-shadow: 0 10px 22px -8px rgba(23, 40, 71, 0.6);
 }
 
 .erl-step h3 {
@@ -343,7 +343,7 @@
 }
 
 .erl-price-band {
-  background: linear-gradient(135deg, var(--brand-deep, #0b0d1a) 0%, #16193a 100%);
+  background: linear-gradient(135deg, var(--brand-deep, #0f1c33) 0%, #172847 100%);
   border-radius: 22px;
   padding: 44px 32px;
   text-align: center;
@@ -354,7 +354,7 @@
 .erl-price-band .erl-price-value {
   font-size: clamp(30px, 4vw, 44px);
   font-weight: 800;
-  color: #f2c14e;
+  color: #a9d92e;
   margin: 6px 0 10px;
 }
 
@@ -407,7 +407,7 @@
   content: '+';
   font-size: 22px;
   font-weight: 400;
-  color: var(--brand, #2e43ff);
+  color: var(--brand, #172847);
   transition: transform 0.2s ease;
   flex-shrink: 0;
 }
@@ -423,7 +423,7 @@
 }
 
 .erl-final {
-  background: linear-gradient(160deg, rgba(11, 13, 26, 0.92) 0%, rgba(21, 36, 172, 0.85) 100%);
+  background: linear-gradient(160deg, rgba(15, 28, 51, 0.95) 0%, rgba(23, 40, 71, 0.9) 100%);
   color: #fff;
   text-align: center;
 }
@@ -457,7 +457,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--brand, #2e43ff);
+  background: var(--brand, #172847);
   color: #fff;
   display: flex;
   align-items: center;
@@ -498,8 +498,8 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: var(--brand-tint, #f2f0fe);
-  color: var(--brand, #2e43ff);
+  background: var(--brand-tint, #f3f9e2);
+  color: var(--brand, #172847);
 }
 
 .erl-trust svg {
@@ -562,7 +562,7 @@
   height: 26px;
   margin-top: 2px;
   border-radius: 8px;
-  background: var(--brand, #2e43ff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat;
+  background: var(--brand, #172847) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat;
 }
 
 .erl-list li b {
@@ -627,7 +627,7 @@
 .erl-review-stars {
   display: flex;
   gap: 3px;
-  color: #f2c14e;
+  color: #94c11f;
   margin-bottom: 12px;
 }
 
@@ -694,7 +694,7 @@
   top: 0;
   bottom: 0;
   width: 4px;
-  background: var(--brand, #2e43ff);
+  background: var(--brand, #172847);
 }
 
 .erl-prose-block h3 {
@@ -714,8 +714,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--brand-tint, #f2f0fe);
-  color: var(--brand, #2e43ff);
+  background: var(--brand-tint, #f3f9e2);
+  color: var(--brand, #172847);
   font-size: 15px;
   font-weight: 800;
 }

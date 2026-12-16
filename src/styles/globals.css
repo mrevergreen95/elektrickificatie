@@ -2,24 +2,24 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-brand-primary: #2e43ff;
-  --color-brand-primary-dark: #1524ac;
-  --color-brand-dark: #0b0d1a;
-  --color-brand-tint: #f2f0fe;
-  --color-brand-gold: #f2c14e;
-  --color-text-dark: #0b0d1a;
+  --color-brand-primary: #172847;
+  --color-brand-primary-dark: #0f1c33;
+  --color-brand-dark: #0f1c33;
+  --color-brand-tint: #f3f9e2;
+  --color-brand-gold: #94c11f;
+  --color-text-dark: #172847;
   --color-text-muted: #475569;
   --font-brand: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root,
 html[data-skin="1"] {
-  --brand: #2e43ff;
-  --brand-dark: #1524ac;
-  --brand-deep: #0b0d1a;
-  --brand-tint: #f2f0fe;
-  --gold: #f2c14e;
-  --text-dark: #0b0d1a;
+  --brand: #172847;
+  --brand-dark: #0f1c33;
+  --brand-deep: #0f1c33;
+  --brand-tint: #f3f9e2;
+  --gold: #94c11f;
+  --text-dark: #172847;
   --text-muted: #475569;
   --ui-radius-card: 1rem;
   --ui-radius-btn: 0.75rem;
@@ -270,7 +270,7 @@ img.blog-inline-img {
   font-weight: 800;
 }
 .wg-local-tag small {
-  color: var(--brand-dark);
+  color: #94c11f;
   font-size: 8px;
   font-weight: 700;
 }
@@ -314,7 +314,7 @@ img.blog-inline-img {
 [data-loc-slug].is-map-active {
   border-color: var(--brand);
   background: var(--brand-tint);
-  box-shadow: 0 8px 18px rgba(46, 67, 255, 0.12);
+  box-shadow: 0 8px 18px rgba(23, 40, 71, 0.14);
 }
 @media (max-width: 640px) {
   .wg-local-map { min-height: 440px; }
