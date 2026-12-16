@@ -654,11 +654,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
   gap: 48px;
-  align-items: start;
 }
 
 .erl-prose-aside {
   position: relative;
+  align-self: stretch;
 }
 
 .erl-prose-sticky {
