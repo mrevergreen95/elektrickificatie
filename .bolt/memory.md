@@ -10,7 +10,7 @@
 
 - Vakmanschap, betrouwbaarheid, 24/7 bereikbaarheid; zakelijk maar benaderbaar, Nederlands.
 - "Elektricien Maasbommel" als lokale zoekwoord-accent in hero-kop.
-- Typografisch merklogo + favicon (geen logo aangeleverd).
+- **Officieel logo aangeleverd en overal in gebruik**: breed formaat (1713×357), toegepast in header, footer, reviewpagina en als favicon (met vaste, proportionele afmetingen). Eerdere typografische logo-verwijzing vervangen; oude logo wordt nergens meer geladen.
 
 ## Visual design & UX direction
 
@@ -24,14 +24,16 @@
 ## Decisions, constraints & rationale
 
 - Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
-- **Diensten uitgebreid van 23 naar 58 in 10 categorieën** (Groepenkasten 6, Renovatie 4, Storingen 5, Zonnepanelen 5, BESS 6, Laadpalen 5, Energiemanagement 6, Verlichting/Domotica 7, Industrieel 8, Inspecties 6) — elk met unieke contentpagina. Eerdere samengevoegde diensten gesplitst; 14 records behouden (9 herschreven naar nieuwe slugs), rest nieuw. Zakelijke BESS is opgegaan in `thuisbatterij-installeren`.
+- **Diensten uitgebreid van 23 naar 58 in 10 categorieën** — elk met unieke contentpagina. Eerdere samengevoegde diensten gesplitst; 14 records behouden (9 herschreven naar nieuwe slugs). Zakelijke BESS opgegaan in `thuisbatterij-installeren`.
+- **Nieuw logo geïmplementeerd als enige merkuiting** op alle 87 pagina's; favicon ook vervangen. Bij toekomstige merktoepassingen dit logo gebruiken.
 - Leads via bestaande Webdash webhook-router naar portal + notificaties; formulier comprimeert foto's in de browser, met offline-herstel en foutafhandeling.
 - SEO: unieke pagina per dienst en plaats; kruisverwijzingen; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, redirects gesynchroniseerd in drie bestanden.
-- **Kwaliteitscontroles per build**: 87 pagina's, 0 titel/meta-overtredingen (SERP-budgetten), redirect-doelen gevalideerd, tekstoverlap tussen dienstpagina's gemeten met **woord**-4-grammen (grens 20%, actueel max ~3,4%). Eerdere alarmerende overlap-cijfers bleken een meetfout (lettergrammen) — meetmethode vastgelegd als woord-gebaseerd.
+- **Kwaliteitscontroles per build**: 87 pagina's, 0 titel/meta-overtredingen (SERP-budgetten), redirect-doelen gevalideerd, tekstoverlap tussen dienstpagina's gemeten met **woord**-4-grammen (grens 20%, actueel max ~3,4%). Meetmethode vastgelegd als woord-gebaseerd.
 
 ## Open questions & assumptions
 
-- Merkkleurrichting nog niet gekozen (bijv. donkerblauw + oranje vs. klassiek blauw).
+- Merkkleurrichting (bijv. donkerblauw + oranje vs. klassiek blauw) — af te leiden uit/af te stemmen op het nieuwe logo.
 - Openingstijden onbekend; assumptie "24/7 bereikbaar" tot gebruiker iets anders meldt.
 - Google-review-URL en Telegram-ID ontbreken; velden blijven leeg tot aangeleverd.
 - Aanrijtijden op kaart zijn zone-aannames; wachten op correcte tijden van monteurs per plaats.
+- SEO-afbeelding (og-image) nog niet op het nieuwe logo of merkbeeld gezet; te controleren.
