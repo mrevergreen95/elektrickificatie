@@ -18,15 +18,15 @@ const year = new Date().getFullYear();
         </p>
         <div class="mt-5 space-y-2.5 text-sm">
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors font-semibold">
-            <Icon name="phone" class="w-4 h-4 text-brand-primary" />
+            <Icon name="phone" class="w-4 h-4 text-[#a9d92e]" />
             {company.phone}
           </button>
           <a href={`mailto:${company.email}`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors">
-            <Icon name="mail" class="w-4 h-4 text-brand-primary" />
+            <Icon name="mail" class="w-4 h-4 text-[#a9d92e]" />
             {company.email}
           </a>
           <p class="flex items-start gap-2.5 text-gray-300">
-            <Icon name="mapPin" class="w-4 h-4 text-brand-primary mt-0.5 shrink-0" />
+            <Icon name="mapPin" class="w-4 h-4 text-[#a9d92e] mt-0.5 shrink-0" />
             <span>{company.address}<br />{company.postalCode} {company.city}</span>
           </p>
         </div>
@@ -38,28 +38,28 @@ const year = new Date().getFullYear();
           <details class="group rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden mt-1.5">
             <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-semibold text-sm text-gray-300 hover:text-white transition-colors select-none px-3 py-2.5">
               <span class="flex items-center gap-2 min-w-0">
-                <Icon name={cat.icon} class="w-4 h-4 text-brand-primary shrink-0" />
+                <Icon name={cat.icon} class="w-4 h-4 text-[#a9d92e] shrink-0" />
                 <span class="truncate">{cat.name}</span>
-                <span class="text-[10px] font-bold text-brand-primary bg-brand-primary/15 rounded-full px-1.5 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
+                <span class="text-[10px] font-bold text-[#a9d92e] bg-[#94c11f]/20 rounded-full px-1.5 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
               </span>
-              <Icon name="chevronDown" class="w-4 h-4 text-gray-500 shrink-0 transition-transform group-open:rotate-180" />
+              <Icon name="chevronDown" class="w-4 h-4 text-gray-400 shrink-0 transition-transform group-open:rotate-180" />
             </summary>
             <ul class="px-3 pb-2.5 space-y-1.5">
               {services.filter((s) => s.category === cat.slug).map((s) => (
-                <li><a href={`/diensten/${s.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{s.name}</a></li>
+                <li><a href={`/diensten/${s.slug}`} class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">{s.name}</a></li>
               ))}
             </ul>
           </details>
         ))}
-        <a href="/#alle-diensten" class="inline-block mt-3 text-sm font-bold text-brand-primary hover:text-white transition-colors">Alle diensten bekijken →</a>
+        <a href="/#alle-diensten" class="inline-block mt-3 text-sm font-bold text-[#a9d92e] hover:text-white transition-colors">Alle diensten bekijken →</a>
       </div>
 
       <div class="lg:col-span-3">
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-4 text-white">Werkgebied</h3>
         <div class="grid grid-cols-2 gap-x-3 gap-y-1.5">
-          <a href="/" class="text-sm font-bold text-brand-primary hover:text-white transition-colors col-span-2">{company.city} (Hoofdvestiging)</a>
+          <a href="/" class="text-sm font-bold text-[#a9d92e] hover:text-white transition-colors col-span-2">{company.city} (Hoofdvestiging)</a>
           {locations.map((l) => (
-            <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{l.name}</a>
+            <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">{l.name}</a>
           ))}
         </div>
       </div>
@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Bereikbaarheid</h3>
         <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 mb-4">
           <p class="flex items-center gap-2 text-sm font-bold text-white">
-            <Icon name="clock" class="w-4 h-4 text-brand-primary" />
+            <Icon name="clock" class="w-4 h-4 text-[#a9d92e]" />
             24/7 bereikbaar
           </p>
           <p class="text-xs text-gray-400 mt-1 leading-snug">Ook 's nachts, weekends en feestdagen — spoed doorgaans binnen een uur ter plaatse.</p>
@@ -76,14 +76,14 @@ const year = new Date().getFullYear();
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Pagina's</h3>
         <ul class="space-y-2">
           {videoAdvies.map((v) => (
-            <li><a href={`/${v.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Video: {v.label}</a></li>
+            <li><a href={`/${v.slug}`} class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Video: {v.label}</a></li>
           ))}
-          <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Over Ons</a></li>
-          <li><a href="/contact" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Contact</a></li>
-          <li><a href="/blog" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Blog</a></li>
-          <li><a href="/review" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Review</a></li>
-          <li><a href="/privacy" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Privacybeleid</a></li>
-          <li><a href="/algemene-voorwaarden" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Algemene Voorwaarden</a></li>
+          <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Over Ons</a></li>
+          <li><a href="/contact" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Contact</a></li>
+          <li><a href="/blog" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Blog</a></li>
+          <li><a href="/review" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Review</a></li>
+          <li><a href="/privacy" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Privacybeleid</a></li>
+          <li><a href="/algemene-voorwaarden" class="text-sm text-gray-400 hover:text-[#a9d92e] transition-colors">Algemene Voorwaarden</a></li>
         </ul>
       </div>
     </div>
@@ -91,9 +91,9 @@ const year = new Date().getFullYear();
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3" style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 36px; padding: 22px 0;">
       <p class="text-sm text-gray-500">© {year} {company.name}. Alle rechten voorbehouden.</p>
       <div class="flex items-center gap-5">
-        <a href="/privacy" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Privacy</a>
-        <a href="/algemene-voorwaarden" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Voorwaarden</a>
-        <a href="/review" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Review</a>
+        <a href="/privacy" class="text-sm text-gray-500 hover:text-[#a9d92e] transition-colors">Privacy</a>
+        <a href="/algemene-voorwaarden" class="text-sm text-gray-500 hover:text-[#a9d92e] transition-colors">Voorwaarden</a>
+        <a href="/review" class="text-sm text-gray-500 hover:text-[#a9d92e] transition-colors">Review</a>
       </div>
     </div>
   </div>
