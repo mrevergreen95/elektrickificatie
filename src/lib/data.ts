@@ -203,12 +203,21 @@ export const locations: Location[] = [
 ];
 
 export const galleryImages = [
-  { src: '/gallery-1.webp', alt: 'Nieuw aangelegde 3-fase groepenkast met gelabelde aardlekautomaten, hoofdschakelaar en overspanningsbeveiliging', width: 800, height: 450 },
-  { src: '/gallery-2.webp', alt: 'Strak gemonteerde 11 kW thuislaadpaal aan een moderne bakstenen oprit met nette leidinginvoer', width: 800, height: 450 },
-  { src: '/gallery-3.webp', alt: 'Volledig zwart zonnepanelenarray netjes gemonteerd op hellende dakrails met geconcealeerde leidinginvoer', width: 800, height: 450 },
-  { src: '/gallery-4.webp', alt: 'Modulaire lithium thuisbatterij gekoppeld aan een hybride omvormer en EMS-meter in een technische ruimte', width: 800, height: 450 },
-  { src: '/gallery-5.webp', alt: 'Industriële PLC-besturingskast met strak gerande DIN-railklemmen en kabelgoten in een bedrijfshal', width: 800, height: 450 },
-  { src: '/gallery-6.webp', alt: 'Architecturale LED-inbouwspots en warme tuinpadverlichting in de schemering', width: 800, height: 450 },
+  { src: '/3f633dd5-4be0-4b54-9684-f1bd6fedb491.jpg', alt: 'Elektrische bussen aan een verlichte laadinstallatie tijdens een avondproject', width: 1600, height: 1200 },
+  { src: '/7eb7df17-20e2-44a3-8bb4-6d159bd97c16.jpg', alt: 'Elektrotechnicus die een elektrisch voertuig en de bijbehorende installatie controleert', width: 2048, height: 1536 },
+  { src: '/8c2b689f-c7d8-4d6c-a64a-33b9ab059da6.jpg', alt: 'Elektrotechnicus die bedrading en aansluitingen in een groepenkast afwerkt', width: 1200, height: 1600 },
+  { src: '/8d82620b-3391-4019-a454-9956a406b3b3.jpg', alt: 'Strak gemonteerde groepenkast met overzichtelijke bekabeling en gelabelde groepen', width: 1200, height: 1600 },
+  { src: '/85dec9d4-b9ac-4deb-8f05-cfe2c39869ea.jpg', alt: 'Elektricien die metingen en aansluitingen uitvoert aan een moderne groepenkast', width: 1200, height: 1600 },
+  { src: '/252b3ce9-297a-453b-b219-6b7fe5987104.jpg', alt: 'Ruime zwarte groepenkast met overzichtelijk verdeelde installatieautomaten', width: 1536, height: 2048 },
+  { src: '/0392ae61-4b91-421d-a066-87885a6b8f24.jpg', alt: 'Bestaande elektrische installatie met groepenkast, meter en beschermde leidinginvoer', width: 1536, height: 2048 },
+  { src: '/543c5760-7d49-4cee-8809-90aec5a81906.jpg', alt: 'Open aansluitkast met krachtstroomkabels en gemarkeerde fasen voor een veilige aansluiting', width: 1536, height: 2048 },
+  { src: '/8427e244-020b-44e5-b5df-fac428d1bc83.jpg', alt: 'Zwarte laadpaal netjes gemonteerd aan een gemetselde buitenmuur bij een garage', width: 1200, height: 1600 },
+  { src: '/30893dbb-b8b2-4fd6-82f4-32d746f57d9b.jpg', alt: 'Aanleg van laadpunten in een openbare parkeervoorziening met afgewerkte bestrating', width: 2048, height: 1536 },
+  { src: '/93848da5-25c8-4653-833b-a5be21f6582a.jpg', alt: 'Moderne groepenkast met aardlekbeveiliging, slimme meter en overzichtelijke kabels', width: 1600, height: 1200 },
+  { src: '/adf20e74-8dd5-47b1-8cc6-edf52c993cea.jpg', alt: 'Technische elektrische installatie met verdeelkasten en aansluitingen in een bedrijfsruimte', width: 1535, height: 2048 },
+  { src: '/be566535-6e3a-45a2-bd82-ac8b43c6d105.jpg', alt: 'Ruime bedrijfshal met aangelegde verlichting, kabelgoten en elektrische voorzieningen', width: 2048, height: 1535 },
+  { src: '/e35bddac-c0cf-45ae-8905-5302df8d5283.jpg', alt: 'Detail van Schneider installatieautomaten en zorgvuldig afgewerkte bedrading', width: 1600, height: 1200 },
+  { src: '/3b7183bf-8898-4741-b24a-6c08c176b8c2.jpg', alt: 'Uitgebreide elektrische verdeelinrichting met meerdere groepen en beschermde bekabeling', width: 1600, height: 1200 },
 ];
 
 export const usps = [
