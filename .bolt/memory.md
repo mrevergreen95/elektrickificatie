@@ -3,9 +3,8 @@
 ## Product intent & audience
 
 - Bedrijfswebsite voor **ElektRickificatie** (elektrickificatie.nl), elektriciensbedrijf in **Maasbommel** (hoofdvestiging), werkgebied Gelderland/Nijmegen-regio. Site-taal: Nederlands; doel is leads via aanvraagformulier, bellen en WhatsApp + lokale SEO en 24/7 spoedservice.
-- Verplaatst/refactored van eerdere ABC Loodgieter-plumberproject naar volledig ElektRickificatie-platform: 23 diensten in 10 categorieën, 6 flagship-specialisaties, 14 omliggende plaatsen, 3 blogartikelen.
-- Vaste vaste pagina's: `/over-ons`, `/contact`, `/blog`, `/review`, `/privacy`, `/algemene-voorwaarden`, `/bedankt`.
-- Contact: telefoon `0487 234 000`, e-mail `info@elektrickificatie.nl`, adres Meester van de Venstraat 22, 6627 AG Maasbommel. Review-pagina op `/review`.
+- Vaste pagina's: `/over-ons`, `/contact`, `/blog`, `/review`, `/privacy`, `/algemene-voorwaarden`, `/bedankt`.
+- Contact: telefoon `0487 234 000`, e-mail `info@elektrickificatie.nl`, adres Meester van de Venstraat 22, 6627 AG Maasbommel.
 
 ## Brand personality & voice
 
@@ -17,19 +16,18 @@
 
 - Hero met langzaam inzoomende vakwerkfoto; meerstaps aanvraagformulier in de hero (desktop rechts, mobiel onder tekst).
 - Vaste mobiele actiebalk (Bellen + Offerte) na hero-scroll; zwevende contactbel op desktop; donkere USP-strip over de hero.
-- Specialisatiekaarten, bento-dienstenraster (inklapbare categorieën), galerij-carrousel, blogoverzicht.
-- Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB-tiles, geen API-keys of accounts), merkspeld op hoofdvestiging + spelden op 14 omliggende kernen; plaatskaarten met aanrijtijd-badges; klik op speld opent plaatspagina. **Geen postcode-invoerveld of formulier bij de kaart** (expliciet verwijderd). Kaart lazy-load bij scroll.
+- Werkgebied-sectie: interactieve Leaflet-kaart (OpenStreetMap/CartoDB-tiles, geen API-keys), merkspeld + spelden op 14 omliggende kernen; plaatskaarten met aanrijtijd-badges; klik op speld opent plaatspagina. **Geen postcode-invoerveld of formulier bij de kaart.** Kaart lazy-load.
 - WhatsApp-interceptor: WhatsApp-knoppen leggen eerst naam + 06-nummer vast als lead; na formulierverzending één-tik WhatsApp-bevestiging.
 - Dienstpagina's: sticky aanvraagformulier (desktop), formulier in content (mobiel), inhoudsopgave, FAQ-accordion.
-- Plaatspagina's met hyperlokale content, buurten, aankomsttijd, ingebedde kaart.
+- LeadForm stap 1: alle diensten gegroepeerd per categorie in scrollbare lijst (geschaald naar 58 diensten); per-categorie vervolgvragen ingesteld.
 
 ## Decisions, constraints & rationale
 
-- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; gebruiker vroeg webdash-template-v17. UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
+- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
+- **Diensten uitgebreid van 23 naar 58 in 10 categorieën** (Groepenkasten 6, Renovatie 4, Storingen 5, Zonnepanelen 5, BESS 6, Laadpalen 5, Energiemanagement 6, Verlichting/Domotica 7, Industrieel 8, Inspecties 6) — elk met unieke contentpagina. Eerdere samengevoegde diensten gesplitst; 14 records behouden (9 herschreven naar nieuwe slugs), rest nieuw. Zakelijke BESS is opgegaan in `thuisbatterij-installeren`.
 - Leads via bestaande Webdash webhook-router naar portal + notificaties; formulier comprimeert foto's in de browser, met offline-herstel en foutafhandeling.
-- SEO: unieke pagina per dienst en plaats; kruisverwijzingen diensten ↔ plaatsen ↔ blog; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, sociale deel-tags, LCP-preload hero.
-- Blog-engine met automatisch bijwerkend overzicht/sitemap; 3-4 seed-artikelen.
-- Build van alle 49 pagina's geslaagd; kaartversie geïmplementeerd zonder externe API's behalve openbare kaarttiles.
+- SEO: unieke pagina per dienst en plaats; kruisverwijzingen; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, redirects gesynchroniseerd in drie bestanden.
+- **Kwaliteitscontroles per build**: 87 pagina's, 0 titel/meta-overtredingen (SERP-budgetten), redirect-doelen gevalideerd, tekstoverlap tussen dienstpagina's gemeten met **woord**-4-grammen (grens 20%, actueel max ~3,4%). Eerdere alarmerende overlap-cijfers bleken een meetfout (lettergrammen) — meetmethode vastgelegd als woord-gebaseerd.
 
 ## Open questions & assumptions
 
