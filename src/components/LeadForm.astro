@@ -214,7 +214,7 @@ const vraag2 = {
                   {catServices.map((s) => (
                     <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
                       <Icon name={s.icon} class="w-5 h-5 text-brand-primary shrink-0" />
-                      <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
+                      <span class="text-xs font-bold text-text-dark leading-snug flex-1 min-w-0 break-words">{s.name}</span>
                     </button>
                   ))}
                 </div>
