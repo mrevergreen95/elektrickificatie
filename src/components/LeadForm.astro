@@ -1,5 +1,5 @@
 ---
-import { company, services } from '@/lib/data';
+import { company, services, serviceCategories } from '@/lib/data';
 import Icon from '@/components/Icon.astro';
 
 interface Props {
@@ -58,19 +58,46 @@ const vraag1Map: Record<string, { tekst: string; opties: { label: string; icon: 
   'industriele-zakelijke-elektra': {
     tekst: 'Waarmee kunnen wij uw organisatie helpen?',
     opties: [
-      { label: 'Scope 10 / NEN 1010 / NEN 3140 keuring of herstel', icon: 'shield' },
       { label: 'Bedrijfshal / industriële installatie', icon: 'factory' },
       { label: 'Besturingskast of PLC-techniek', icon: 'cpu' },
+      { label: 'Machine- of installatiestoring', icon: 'alert' },
       { label: 'Freelance elektricien / projectinhuur', icon: 'user' },
     ],
   },
-  'inspecties-metingen-veiligheid': {
-    tekst: 'Waarmee kunnen wij uw organisatie helpen?',
+  'elektra-renovatie-nieuwbouw': {
+    tekst: 'Aan welke ruimte of project gaat het?',
     opties: [
-      { label: 'Scope 10 / NEN 1010 / NEN 3140 keuring of herstel', icon: 'shield' },
-      { label: 'Bedrijfshal / industriële installatie', icon: 'factory' },
-      { label: 'Besturingskast of PLC-techniek', icon: 'cpu' },
-      { label: 'Freelance elektricien / projectinhuur', icon: 'user' },
+      { label: 'Nieuwbouw of complete renovatie', icon: 'home' },
+      { label: 'Keuken of badkamer', icon: 'flame' },
+      { label: 'Aanbouw of uitbouw', icon: 'calendar' },
+      { label: 'Stopcontacten en schakelaars', icon: 'plug' },
+    ],
+  },
+  'energiemanagement-verduurzaming': {
+    tekst: 'Wat wilt u bereiken?',
+    opties: [
+      { label: 'Inzicht in mijn energieverbruik', icon: 'gauge' },
+      { label: 'Klaar voor warmtepomp of elektrificatie', icon: 'flame' },
+      { label: 'Slim sturen op dynamische tarieven', icon: 'cpu' },
+      { label: 'Capaciteit of netcongestie oplossen', icon: 'alert' },
+    ],
+  },
+  'verlichting-domotica-beveiliging': {
+    tekst: 'Aan welke wens kunnen wij werken?',
+    opties: [
+      { label: 'Binnen- of buitenverlichting (LED)', icon: 'lightbulb' },
+      { label: 'Smart home / domotica', icon: 'cpu' },
+      { label: 'Camera, intercom of deurbel', icon: 'camera' },
+      { label: 'Rook- en koolmonoxidemelders', icon: 'alert' },
+    ],
+  },
+  'inspecties-metingen-veiligheid': {
+    tekst: 'Welke inspectie of meting zoekt u?',
+    opties: [
+      { label: 'Scope 10 / NEN 1010 / NEN 3140 keuring', icon: 'shield' },
+      { label: 'Isolatie- of impedantiemetingen', icon: 'gauge' },
+      { label: 'Aardlekschakelaar of aarding testen', icon: 'bolt' },
+      { label: 'Netkwaliteit of meetrapportage', icon: 'clipboard' },
     ],
   },
   default: {
@@ -163,17 +190,28 @@ const vraag2 = {
         </div>
       </div>
 
-      {/* Stap 1: dienstkeuze */}
+      {/* Stap 1: dienstkeuze, gegroepeerd per categorie */}
       <div data-step="intake_start" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar gaat uw aanvraag over?</h3>
         <p class="text-sm text-gray-500 mb-4">Kies de dienst die u nodig heeft.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
-          {services.map((s) => (
-            <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <Icon name={s.icon} class="w-5 h-5 text-brand-primary shrink-0" />
-              <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
-            </button>
-          ))}
+        <div class="max-h-80 overflow-y-auto pr-1 space-y-3" data-intake-groups>
+          {serviceCategories.map((cat) => {
+            const catServices = services.filter((s) => s.category === cat.slug);
+            if (catServices.length === 0) return null;
+            return (
+              <div data-intake-category={cat.slug}>
+                <p class="text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-1.5">{cat.name}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {catServices.map((s) => (
+                    <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+                      <Icon name={s.icon} class="w-5 h-5 text-brand-primary shrink-0" />
+                      <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

@@ -20,9 +20,9 @@ export const legacyRedirects: Record<string, string> = {
   '/diensten/rioolontstopping': '/diensten/spoed-storingsdienst-24-7',
   '/diensten/riolering': '/diensten/spoed-storingsdienst-24-7',
   '/diensten/camera-inspectie': '/diensten/scope-10-nen-1010-nen-3140-inspecties',
-  '/diensten/waterleidingen': '/diensten/stopcontacten-schakelaars-bedrading',
-  '/diensten/gasleidingen': '/diensten/stopcontacten-schakelaars-bedrading',
-  '/diensten/kraan-vervangen': '/diensten/stopcontacten-schakelaars-bedrading',
+  '/diensten/waterleidingen': '/diensten/stopcontacten-schakelaars-plaatsen',
+  '/diensten/gasleidingen': '/diensten/stopcontacten-schakelaars-plaatsen',
+  '/diensten/kraan-vervangen': '/diensten/stopcontacten-schakelaars-plaatsen',
   '/diensten/cv-ketel': '/diensten/installatie-voorbereiden-warmtepomp',
   '/diensten/warmtepomp': '/diensten/installatie-voorbereiden-warmtepomp',
   '/diensten/airco': '/diensten/installatie-voorbereiden-warmtepomp',
@@ -37,6 +37,17 @@ export const legacyRedirects: Record<string, string> = {
   '/diensten/dakpan': '/diensten/zonnepanelen-installeren',
   '/diensten/offerte': '/#lead-form',
   '/diensten/loodgieter-zoeken': '/contact',
+
+  // Oude (samengevoegde) dienst-slugs -> nieuwe gesplitste diensten (301)
+  '/diensten/extra-groep-perilex-krachtstroom': '/diensten/extra-groepen-aanleggen',
+  '/diensten/stopcontacten-schakelaars-bedrading': '/diensten/stopcontacten-schakelaars-plaatsen',
+  '/diensten/elektrotechnisch-onderhoud-diagnose': '/diensten/preventief-correctief-onderhoud',
+  '/diensten/energiemanagement-ems-dynamische-tarieven': '/diensten/energieverbruik-analyseren-optimaliseren',
+  '/diensten/zakelijke-energieopslag-bess-noodstroom': '/diensten/thuisbatterij-installeren',
+  '/diensten/zakelijke-laadinfrastructuur-snelladers': '/diensten/zakelijke-laadinfrastructuur-realiseren',
+  '/diensten/beveiliging-camera-utp-rookmelders': '/diensten/camerabeveiliging-intercom-deurbel',
+  '/diensten/besturingskasten-plc-techniek': '/diensten/besturingskasten-installeren-aanpassen',
+  '/diensten/aardpen-slaan-elektrotechnische-metingen': '/diensten/aardpennen-slaan-aardingsvoorzieningen',
 
   // Locaties (Limburg -> Maas en Waal / regio mapping)
   '/locaties/heerlen': '/',
