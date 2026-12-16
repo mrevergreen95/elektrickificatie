@@ -1,7 +1,7 @@
 ---
 import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { videoAdvies, company } from '@/lib/data';
+import { videoAdvies, company, reviews } from '@/lib/data';
 
 const video = videoAdvies.find((v) => v.slug === 'meterkast')?.video;
 
@@ -14,18 +14,36 @@ const stappen = [
   { t: 'Vakkundige ombouw & oplevering', d: 'Onze elektriciens bouwen uw kast om volgens NEN 1010, labelen elke groep en leveren op met meetrapport en certificaat.' },
 ];
 
-const punten = [
-  'Hoofdschakelaar, aardlekautomaten en overspanningsbeveiliging type 1+2',
-  'Ruimte en voorbereiding voor laadpaal, warmtepomp of thuisbatterij',
-  'Overzichtelijke labelvoorziening en nette kabelgoten',
-  'Installatiecertificaat en werkrapport bij oplevering',
+const signalen = [
+  'Groepen of de hoofdschakelaar slaan regelmatig uit',
+  'U heeft nog oude (porseleinen) smeltveiligheden',
+  'Geen of te weinig aardlekschakelaars aanwezig',
+  'U wilt inductie koken, een laadpaal of warmtepomp',
+  'Te weinig groepen: overal stekkerdozen en verlengsnoeren',
+  'U verbouwt of heeft een nieuwe keuken of badkamer',
+];
+
+const krijgt = [
+  { t: 'Nieuwe groepenkast, 1-fase of 3-fase', d: 'Volledig vervangen, met hoofdschakelaar, aardlekautomaten en overspanningsbeveiliging type 1+2.' },
+  { t: 'Extra groepen en krachtstroom', d: 'Ruimte voor inductie, oven, laadpaal, warmtepomp, zonnepanelen of een Perilex-aansluiting.' },
+  { t: 'Getest en netjes opgeleverd', d: 'Wij meten alles door, labelen de groepen overzichtelijk en leggen uit wat wat is.' },
+  { t: 'Advies over uw aansluiting', d: 'Is een verzwaring nodig? Dan regelen wij de aanvraag bij de netbeheerder en coördineren de meterwissel.' },
 ];
 
 const faqs = [
-  { q: 'Wat kost een nieuwe meterkast?', a: 'Een volledig vervangen groepenkast zit doorgaans tussen de €800 en €2.000, afhankelijk van het aantal groepen, de situatie in de kast en of een verzwaring door de netbeheerder nodig is. U ontvangt vooraf altijd een heldere maatwerkofferte.' },
-  { q: 'Wanneer moet mijn meterkast vervangen worden?', a: 'Bij smeltveiligheden in plaats van automaten, het missen van aardlekbeveiliging, ruimtegebrek voor uitbreiding of als u een laadpaal, warmtepomp of zonnepanelen wilt plaatsen op een oude 1-fase installatie.' },
-  { q: 'Hoe lang duurt de vervanging?', a: 'Een standaard vervanging doen wij binnen één werkdag. Bij een verzwaring door de netbeheerder komt een paar weken wachttijd op de meterwissel kijken; de ombouw zelf plannen wij direct daarna in.' },
-  { q: 'Zit de stroom de hele dag uit?', a: 'Nee, wij plannen de uitschakeling zorgvuldig. In de meeste gevallen is de stroom slechts enkele uren afgekoppeld en is uw installatie aan het eind van de dag weer volledig werkend.' },
+  { question: 'Hoe weet ik of mijn meterkast vervangen moet worden?', answer: 'Heeft u nog smeltveiligheden, weinig of geen aardlekschakelaars, of slaat de stroom regelmatig uit? Dan is het tijd. Ook als u iets zwaars wilt aansluiten (inductie, laadpaal, warmtepomp) is uitbreiden of vervangen vaak nodig. Twijfelt u? Stuur ons een foto van uw meterkast, dan kijken we mee.' },
+  { question: 'Hoe lang ben ik zonder stroom tijdens de vervanging?', answer: 'Tijdens het vervangen staat de stroom een deel van de dag uit. Wij spreken vooraf precies af wanneer dat gebeurt, zodat u er rekening mee kunt houden. In de meeste gevallen is uw installatie aan het eind van de dag weer volledig werkend.' },
+  { question: 'Wat kost een nieuwe meterkast?', answer: 'Een volledig vervangen groepenkast zit doorgaans tussen de €800 en €2.000, afhankelijk van het aantal groepen, de situatie in de kast en of een verzwaring door de netbeheerder nodig is. Het uitbreiden met één extra groep kost gemiddeld tussen de €150 en €400. U ontvangt vooraf altijd een heldere maatwerkofferte.' },
+  { question: 'Heb ik een 3-fase aansluiting nodig?', answer: 'Voor een snelle laadpaal, een inductiekookplaat met veel vermogen of een warmtepomp is 3-fase vaak handig of nodig. Wij bekijken uw situatie en adviseren eerlijk. Is een verzwaring nodig, dan leggen we uit hoe dat via de netbeheerder gaat en regelen wij de aanvraag.' },
+  { question: 'Kan ik zonnepanelen en een thuisbatterij later nog toevoegen?', answer: 'Zeker. Bij elke nieuwe groepenkast reserveren wij ruimte voor toekomstige uitbreidingen zoals zonnepanelen, een thuisbatterij of een laadpaal. Zo voorkomt u dat de kast over twee jaar alweer aan vernieuwing toe is.' },
+  { question: 'In welke regio werken jullie?', answer: `Wij zitten in ${company.city} en werken in onder andere Druten, Nijmegen, Arnhem, Wijchen, Beuningen, Bemmel, Elst, Tiel en Oss. Bent u niet zeker of uw woonplaats binnen ons werkgebied valt? Bel ons of stuur een bericht, dan kijken wij het direct voor u na.` },
+];
+
+const trustItems = [
+  { icon: 'shield', label: 'Erkende elektriciens' },
+  { icon: 'bolt', label: 'Volgens NEN 1010' },
+  { icon: 'mapPin', label: `Regio ${company.city}, Nijmegen & Druten` },
+  { icon: 'clipboard', label: 'Gratis & vrijblijvende offerte' },
 ];
 ---
 
@@ -34,29 +52,54 @@ const faqs = [
   description={description}
   keywords="meterkast vervangen, groepenkast vervangen kosten, nieuwe meterkast prijs, meterkast video advies, elektricien meterkast Maasbommel"
   video={video}
-  eyebrow="Video-advies · 2 minuten"
-  heroTitle={`Meterkast vervangen?<br /><em>Bekijk eerst de video.</em>`}
-  heroSub="Wanneer is vervangen nodig, wat bepaalt de prijs en hoe zorgt u dat de kast klaar is voor laadpaal, warmtepomp en zonnepanelen? Dat ziet u in twee minuten."
+  eyebrow="Meterkast vervangen of uitbreiden"
+  heroTitle={`Valt de stroom steeds uit?<br /><em>Tijd voor een veilige meterkast.</em>`}
+  heroSub="Wij vervangen of breiden uw groepenkast uit volgens de nieuwste normen. Veilig, overzichtelijk en klaar voor inductie, laadpaal, warmtepomp en zonnepanelen."
   checks={[
     'Aangelegd volgens NEN 1010',
     'Klaar voor inductie, laadpaal en zonnepanelen',
     'Duidelijke offerte vooraf, geen verrassingen',
   ]}
   ctaLabel="Vraag gratis offerte aan"
+  note={`Actief in Deest, Druten, Nijmegen, Arnhem, Wijchen, Beuningen en omgeving.`}
+  faqs={faqs}
 >
-  <section class="erl-section erl-section--alt">
+  <section class="erl-trust">
     <div class="erl-container">
-      <h2 class="erl-heading">Wat u in de video ziet</h2>
-      <p class="erl-lead">Onze specialisten nemen u mee in de meterkast en laten zien hoe een moderne groepenkast eruitziet volgens NEN 1010 — en waarom dat verschil maakt voor de veiligheid en de toekomst van uw woning.</p>
+      <ul>
+        {trustItems.map((t) => (
+          <li>
+            <span class="erl-trust-ico"><Icon name={t.icon} /></span>
+            {t.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="erl-section erl-pain">
+    <div class="erl-container">
+      <h2 class="erl-heading">Signalen dat uw meterkast aan vervanging toe is</h2>
+      <p class="erl-lead">Veel woningen in Maas en Waal hebben nog een installatie uit de jaren zestig of zeventig. Herkent u een van deze situaties? Dan is moderniseren slimmer dan blijven oplossen.</p>
       <div class="erl-grid">
-        {punten.map((p) => (
-          <div class="erl-card">
-            <span class="erl-card-icon"><Icon name="check" class="w-5 h-5" /></span>
-            <h3>Direct toepasbaar</h3>
-            <p>{p}</p>
-          </div>
+        {signalen.map((s) => (
+          <div class="erl-card"><p>{s}</p></div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container erl-split">
+      <div>
+        <h2 class="erl-heading">Wat u krijgt: een meterkast waar u weer jaren mee vooruit kunt</h2>
+        <p class="erl-lead">Een moderne groepenkast beschermt uw huis en gezin tegen kortsluiting en brand. En hij is klaar voor alles wat uw woning nog gaat krijgen.</p>
+      </div>
+      <ul class="erl-list">
+        {krijgt.map((k) => (
+          <li><div><b>{k.t}</b>{k.d}</div></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -72,24 +115,58 @@ const faqs = [
           </div>
         ))}
       </div>
-      <div class="erl-price-band">
-        <p class="erl-price-label">Richtprijs incl. materiaal & montage</p>
-        <p class="erl-price-value">€ 800 – € 2.000</p>
-        <p>De exacte prijs hangt af van het aantal groepen, de staat van de bestaande installatie en of een verzwaring door de netbeheerder nodig is. Vraag een vrijblijvende offerte aan voor uw exacte situatie.</p>
+    </div>
+  </section>
+
+  <section class="erl-section erl-section--alt">
+    <div class="erl-container">
+      <h2 class="erl-heading" style="text-align:center;">Wat kost een nieuwe meterkast?</h2>
+      <div class="erl-price">
+        <div class="erl-card"><small>Meterkast vervangen</small><strong>€800 – €2.000</strong><small>gemiddeld, afhankelijk van aantal groepen en situatie</small></div>
+        <div class="erl-card"><small>Groepenkast uitbreiden</small><strong>€150 – €400</strong><small>per extra groep</small></div>
+      </div>
+      <p class="erl-fine" style="text-align:center;">Dit zijn indicaties. U krijgt altijd eerst een vrijblijvende offerte op maat.</p>
+    </div>
+  </section>
+
+  <section class="erl-section">
+    <div class="erl-container">
+      <h2 class="erl-heading" style="text-align:center;">Dit zeggen klanten over ons</h2>
+      <div class="erl-reviews">
+        {reviews.slice(0, 3).map((r) => (
+          <article class="erl-review-card">
+            <div class="erl-review-stars">
+              {Array.from({ length: r.rating }).map(() => (
+                <Icon name="star" />
+              ))}
+            </div>
+            <p>“{r.text}”</p>
+            <footer>{r.author} · {r.date}</footer>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="erl-section erl-section--alt">
     <div class="erl-container">
-      <h2 class="erl-heading">Veelgestelde vragen over de meterkast</h2>
-      <div class="erl-faq">
-        {faqs.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+      <h2 class="erl-heading">Alles over het vervangen van uw meterkast</h2>
+      <div class="erl-prose">
+        <div>
+          <h3>Waarom een oude groepenkast een risico is</h3>
+          <p>Veel woningen in Gelderland hebben nog een installatie die is berekend op een fractie van het huidige verbruik. Waar vroeger een wasmachine en een televisie het hoogste goed waren, plaatst u nu een inductiekookplaat, droger, warmtepomp, laadpaal en tientallen apparaten met adapters. Een verouderde kast met smeltveiligheden en zonder goede aardlekbeveiliging kan die belasting niet aan: leidingen worden warm, groepen slaan uit en in het ergste geval ontstaat kortsluiting of brandgevaar.</p>
+          <p>Daarom is het vervangen van de meterkast niet zomaar een klusje, maar een investering in de veiligheid van uw woning. Een moderne kast volgens NEN 1010 schakelt bij afwijkingen binnen milliseconden af, beschermt uw elektronica tegen overspanning en maakt latere uitbreidingen eenvoudig.</p>
+        </div>
+        <div>
+          <h3>Wij regelen ook de netbeheerder</h3>
+          <p>Bij een vervanging kijkt u vaak ook naar de aansluiting zelf. Is 1-fase nog voldoende, of is het verstandiger om direct te verzwaren naar 3-fase met het oog op een laadpaal of warmtepomp? Wij rekenen beide scenario's door en dienen namens u de aanvraag bij de netbeheerder in. Zo hoeft u zelf niets te regelen en loopt u er geen vertraging door op.</p>
+          <p>In de meeste gevallen plannen wij de ombouw van uw kast direct na de meterwissel in, zodat u maar één keer zonder stroom zit. Dat hebben we in de hele regio — van Druten tot Nijmegen — vaak gedaan en dat verloopt altijd volgens een vast stramien.</p>
+        </div>
+        <div>
+          <h3>Wat u van ons kunt verwachten</h3>
+          <p>Wij werken met vaste elektriciens die uw kast netjes afronden: labelvoorziening per groep, kabelgoten waar nodig, doorslibbing van alle koppelingen en een volledige testronde met een installatiemeter. Na oplevering ontvangt u een werkrapport en een installatiecertificaat, belangrijk voor uw verzekering en een eventuele verkoop van de woning.</p>
+          <p>Wilt u weten wat de vervanging van uw meterkast kost? Vul het formulier in of bel ons. Stuur gerust een foto van uw huidige kast mee — dan geeft Rick u direct een eerlijke inschatting van de situatie en de prijs.</p>
+        </div>
       </div>
     </div>
   </section>

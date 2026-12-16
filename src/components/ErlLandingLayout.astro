@@ -21,6 +21,7 @@ interface Props {
   ctaLabel?: string;
   ctaHref?: string;
   note?: string;
+  faqs?: { question: string; answer: string }[];
 }
 
 const {
@@ -28,10 +29,11 @@ const {
   eyebrow, heroTitle, heroSub,
   checks = [],
   ctaLabel = 'Vraag uw offerte aan', ctaHref = '/#lead-form', note = 'Gratis & vrijblijvend — reactie binnen één werkdag.',
+  faqs,
 } = Astro.props;
 ---
 
-<Layout title={title} description={description} keywords={keywords} ogImage={ogImage}>
+<Layout title={title} description={description} keywords={keywords} ogImage={ogImage} faqs={faqs}>
   <section class="erl-hero">
     <div class="erl-hero-inner">
       <div class="erl-hero-text">
