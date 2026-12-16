@@ -1,7 +1,7 @@
 ---
 import { company } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
-import Header from '@/components/Header.astro';
+import Icon from '@/components/Icon.astro';
 import Footer from '@/components/Footer.astro';
 import ChatWidget from '@/components/ChatWidget.astro';
 import WhatsAppModal from '@/components/WhatsAppModal.astro';
@@ -17,6 +17,7 @@ interface Props {
   eyebrow: string;
   heroTitle: string;
   heroSub: string;
+  checks?: string[];
   ctaLabel?: string;
   ctaHref?: string;
   note?: string;
@@ -24,27 +25,51 @@ interface Props {
 
 const {
   title, description, keywords, ogImage, video,
-  eyebrow, heroTitle, heroSub, ctaLabel = 'Vraag uw offerte aan', ctaHref = '/#lead-form', note = 'Gratis & vrijblijvend — reactie binnen één werkdag.',
+  eyebrow, heroTitle, heroSub,
+  checks = [],
+  ctaLabel = 'Vraag uw offerte aan', ctaHref = '/#lead-form', note = 'Gratis & vrijblijvend — reactie binnen één werkdag.',
 } = Astro.props;
 ---
 
-<Layout title={title} description={description} keywords={keywords} ogImage={ogImage} preloadImage="/hero-bg.webp">
-  <Header />
-
+<Layout title={title} description={description} keywords={keywords} ogImage={ogImage}>
   <section class="erl-hero">
-    {video && (
-      <video class="erl-hero-media" autoplay muted loop playsinline poster="/hero-bg.webp" aria-hidden="true" tabindex="-1">
-        <source src={video} type="video/mp4" />
-      </video>
-    )}
-    {!video && <img class="erl-hero-media" src="/hero-bg.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
-    <div class="erl-hero-overlay"></div>
     <div class="erl-hero-inner">
-      <span class="erl-hero-eyebrow">{eyebrow}</span>
-      <h1 class="erl-hero-title" set:html={heroTitle} />
-      <p class="erl-hero-sub">{heroSub}</p>
-      <a href={ctaHref} class="erl-hero-cta">{ctaLabel}</a>
-      <p class="erl-hero-note">{note}</p>
+      <div class="erl-hero-text">
+        <span class="erl-hero-eyebrow">{eyebrow}</span>
+        <h1 class="erl-hero-title" set:html={heroTitle} />
+        <p class="erl-hero-sub">{heroSub}</p>
+        {checks.length > 0 && (
+          <ul class="erl-hero-checks">
+            {checks.map((c) => (
+              <li>
+                <span class="icon"><Icon name="check" /></span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div class="erl-hero-ctas">
+          <a href={company.phoneLink} class="erl-btn erl-btn--gold">
+            <Icon name="phone" class="w-5 h-5" />
+            Bel {company.phone}
+          </a>
+          <a href={company.whatsapp} target="_blank" rel="noopener" class="erl-btn erl-btn--whatsapp">
+            <Icon name="whatsapp" class="w-5 h-5" />
+            WhatsApp
+          </a>
+          <a href={ctaHref} class="erl-btn erl-btn--ghost">{ctaLabel}</a>
+        </div>
+        <p class="erl-hero-note">{note}</p>
+      </div>
+      {video && (
+        <div class="erl-video" data-erl-video>
+          <video src={video} autoplay muted loop playsinline preload="metadata" poster="/hero-bg.webp"></video>
+          <button class="erl-sound" type="button" data-erl-sound aria-label="Geluid aan of uit">
+            <Icon name="volume" class="w-4 h-4" />
+            <span>Geluid aan</span>
+          </button>
+        </div>
+      )}
     </div>
   </section>
 
@@ -54,3 +79,20 @@ const {
   <ChatWidget />
   <WhatsAppModal />
 </Layout>
+
+<script>
+  document.querySelectorAll('[data-erl-video]').forEach((box) => {
+    const video = box.querySelector('video');
+    const btn = box.querySelector('[data-erl-sound]');
+    if (!video || !btn) return;
+    btn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.currentTime = 0;
+        video.play();
+      }
+      const label = btn.querySelector('span');
+      if (label) label.textContent = video.muted ? 'Geluid aan' : 'Geluid uit';
+    });
+  });
+</script>
