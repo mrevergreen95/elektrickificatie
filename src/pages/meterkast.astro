@@ -2,7 +2,7 @@
 import ErlLandingLayout from '@/components/ErlLandingLayout.astro';
 import Icon from '@/components/Icon.astro';
 import LeadForm from '@/components/LeadForm.astro';
-import { videoAdvies, company, reviews } from '@/lib/data';
+import { videoAdvies, company } from '@/lib/data';
 
 const video = videoAdvies.find((v) => v.slug === 'meterkast')?.video;
 
@@ -133,18 +133,9 @@ const trustItems = [
   <section class="erl-section">
     <div class="erl-container">
       <h2 class="erl-heading" style="text-align:center;">Dit zeggen klanten over ons</h2>
-      <div class="erl-reviews">
-        {reviews.slice(0, 3).map((r) => (
-          <article class="erl-review-card">
-            <div class="erl-review-stars">
-              {Array.from({ length: r.rating }).map(() => (
-                <Icon name="star" />
-              ))}
-            </div>
-            <p>“{r.text}”</p>
-            <footer>{r.author} · {r.date}</footer>
-          </article>
-        ))}
+      <p class="erl-lead" style="text-align:center;margin-left:auto;margin-right:auto;">Bekijk hieronder de echte Google-reviews van ElektRickificatie.</p>
+      <div class="erl-trustindex">
+        <script is:inline async defer src="https://cdn.trustindex.io/loader.js?e2686f6876d79328e90693df956"></script>
       </div>
     </div>
   </section>

@@ -731,6 +731,12 @@
   margin-bottom: 0;
 }
 
+/* review-carrousel (Trustindex) */
+.erl-trustindex {
+  margin-top: 40px;
+  min-height: 220px;
+}
+
 @media (max-width: 640px) {
   .erl-prose-block { padding: 24px 20px; }
 }
